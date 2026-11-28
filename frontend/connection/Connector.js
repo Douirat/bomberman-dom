@@ -1,3 +1,5 @@
+import { Framework } from "../framework/Framework.js"
+
 export class Connector {
     #path;
     #socket;
@@ -23,6 +25,18 @@ export class Connector {
                     break;
                 case "chat":
                     console.log(`Received chat message from ${data.user}: ${data.content}`)
+
+                    const parent = this.#framework.CurrentVNode.children.find(child => child.tag === "div" && child.properties.id === "chat-messages");
+                    
+                    console.log("Parent node: -----> ", parent);
+
+                    const message = Framework.virtualize("div", false, {"class": "message"}, {}, [
+                        Framework.virtualize("strong", false, {}, {}, [], `${data.user}: `),
+                        Framework.virtualize("span", false, {}, {}, [], data.content)
+                    ])
+
+                    this.#framework.bridge("append_child", parent, { child: message })
+                    
             }
         }
 

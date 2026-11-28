@@ -49,6 +49,24 @@ export class Framework {
         )
     }
 
+    // Getters
+
+    get routes() {
+        return this.#routes;
+    }
+
+    get originals() {
+        return this.#originals;
+    }
+
+    get currentPath() {
+        return this.#currentPath;
+    }
+
+    get CurrentVNode() {
+        return this.#routes.get(this.#currentPath);
+    }
+
 
 
     // For now i will run the framework and display objects based on the url.
@@ -62,14 +80,13 @@ export class Framework {
 
 
     render() {
-        console.log("the path has changed ", this.#currentPath);
+        
         let element = this.#routes.get(this.#currentPath);
         if (!element) {
             element = this.#routes.get(this.#notFound);
         }
         if (element instanceof VNode) {
             this.#root.innerHTML = "";
-            console.log(this.#currentPath);
             this.#routes.set(this.#currentPath, element);
 
             const htmlElement = element.toHTMLElement();
@@ -212,7 +229,10 @@ export class Framework {
 
             case TransactionType.APPEND_CHILD:
                 if (parent instanceof VNode) {
+
                     parent.appendChild(payload.child);
+
+                    console.log("Appended child:", payload.child, "to parent:", parent);
 
                     const current = this.#routes.get(this.#currentPath);
                     const old = this.#originals.get(this.#currentPath);

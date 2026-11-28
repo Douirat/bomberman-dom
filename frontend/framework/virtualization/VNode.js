@@ -60,6 +60,17 @@ export class VNode {
         return this.#text;
     }
 
+    getChildByAttribute(attr, value) {
+        for (const child of this.#children) {
+            console.log(child);
+            
+            if (child.properties[attr] === value) {
+                return child;
+            }
+        }
+        return null;
+    }
+
 
 
 
