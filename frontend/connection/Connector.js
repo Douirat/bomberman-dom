@@ -9,6 +9,7 @@ export class Connector {
         this.#framework = framework
         this.#path = path
     }
+    
     connect() {
 
         this.#socket = new WebSocket(this.#path)
@@ -28,7 +29,7 @@ export class Connector {
 
                     const parent = this.#framework.CurrentVNode.children.find(child => child.tag === "div" && child.properties.id === "chat-messages");
                     
-                    console.log("Parent node: -----> ", parent);
+                    // console.log("Parent node: -----> ", parent);
 
                     const message = Framework.virtualize("div", false, {"class": "message"}, {}, [
                         Framework.virtualize("strong", false, {}, {}, [], `${data.user}: `),

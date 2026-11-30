@@ -4,6 +4,7 @@ export class Server {
 
     #wss;
     #users = new Map();
+    #usersCount = 0;
 
     constructor(port = 8080) {
         this.#wss = new WebSocketServer({ port });
@@ -26,8 +27,12 @@ export class Server {
                     case "subscribe":
                         
                         this.#users.set(ws, { user: data.content, ws: ws })
+                        this.#usersCount++;
                         console.log(`User subscribed: ${data.content}`)
                         ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
+                        if ( this.usersCout > 1 ) {
+
+                        }
                         break;
 
                     case "message":
@@ -44,11 +49,16 @@ export class Server {
             ws.on("close", () => {
                 console.log("Client disconnected");
                 this.#users.delete(ws);
+                this.#usersCount--;
             });
 
         });
 
         console.log("WebSocket server running on port " + this.#wss.options.port);
+    }
+
+    startGame() {
+    
     }
 
     broadcast(message) {
