@@ -25,13 +25,15 @@ export class Server {
                 switch (data.type){
 
                     case "subscribe":
+
+                    let user =  { username: data.content, ws: ws }
                         
-                        this.#users.set(ws, { user: data.content, ws: ws })
+                        this.#users.set(ws, user)
                         this.#usersCount++;
                         console.log(`User subscribed: ${data.content}`)
                         ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
-                        if ( this.usersCout > 1 ) {
-
+                        if ( this.#usersCount > 1 ) {
+                            console.log("Enough players to start a game");
                         }
                         break;
 
