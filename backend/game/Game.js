@@ -1,6 +1,7 @@
 export class Game {
     #counter;
     #battleField;
+    #position = 0;
     #players = new Map();
     
     constructor() {

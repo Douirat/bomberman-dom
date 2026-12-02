@@ -1,4 +1,4 @@
-import { WebSocketServer, WebSocket } from "ws";
+import { WebSocketServer } from "ws";
 
 export class Server {
 
@@ -32,7 +32,7 @@ export class Server {
                         this.#usersCount++;
                         console.log(`User subscribed: ${data.content}`)
                         ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
-                        if ( this.#usersCount > 1 ) {
+                        if ( this.#usersCount >=  1 ) {
                             console.log("Enough players to start a game");
                         }
                         break;
