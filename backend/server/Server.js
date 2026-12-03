@@ -32,7 +32,8 @@ export class Server {
                         this.#usersCount++;
                         console.log(`User subscribed: ${data.content}`)
                         ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
-                        if ( this.#usersCount >=  1 ) {
+                        // Each time the number of users reaches 2 or more i will start a timer to add more users under the time pressure.
+                        if ( this.#usersCount >=  2 ) {
                             console.log("Enough players to start a game");
                         }
                         break;

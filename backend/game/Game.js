@@ -1,13 +1,42 @@
 export class Game {
-    #counter;
+    #socket;
+    #timeOut;
     #battleField;
-    #position = 0;
     #players = new Map();
+    #users;
     
-    constructor() {
-        this.#counter = 0;
+    constructor(socket, users) {
+        this.#socket = socket;
+        this.#timeOut = 0;
         this.#battleField = []
-        this.createBattleField;
+        this.#users = []
+        for( let user of users){
+            this.#users.push(user)
+        }
+
+        this.createBattleField();
+        
+    }
+
+    setTimer() {
+        const timer = setInterval(() => {
+            this.#timeOut++;
+
+            console.log(`time to start ${this.#timeOut}`);
+
+            let message = {
+                type: "time",
+                content: `${this.#timeOut}`
+            }
+
+            this.broadcast(message)
+            
+            if (this.#timeOut === 10) {
+                clearInterval(timer);
+                console.log("Timer stopped");
+            }
+
+        }, 1000);
     }
 
     createBattleField() {
@@ -45,18 +74,11 @@ export class Game {
         }
     }
 
-
-    setTimer() {
-        const timer = setInterval(() => {
-            this.#counter++;
-
-            console.log(`time to start ${counter}`);
-
-            if (this.#counter === 10) {
-                clearInterval(timer);
-                console.log("Timer stopped");
-            }
-
-        }, 1000);
+    
+// create a game broadcaster:
+    broadcast(message) {
+        for (const user of this.#users.values()) {
+            user.ws.send(message);
+        }
     }
 }
