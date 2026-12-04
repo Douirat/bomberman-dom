@@ -4,19 +4,20 @@ export class Game {
     #battleField;
     #players = new Map();
     #users;
+    #size;
+    #started;
     
-    constructor(socket, users) {
+    constructor(socket) {
         this.#socket = socket;
         this.#timeOut = 0;
         this.#battleField = []
         this.#users = []
-        for( let user of users){
-            this.#users.push(user)
-        }
-
+        this.size = 0;
+        this.#started = false;
         this.createBattleField();
-        
     }
+
+    // 
 
     setTimer() {
         const timer = setInterval(() => {
@@ -68,10 +69,9 @@ export class Game {
     }
 
     addUser(user) {
-        const player = {
-            username: user.username,
-            // better create a class.
-        }
+     this.#users.push(user);
+     this.size++;
+     return this.#size < 4 && this.#started;
     }
 
     

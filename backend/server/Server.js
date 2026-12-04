@@ -3,8 +3,8 @@ import { WebSocketServer } from "ws";
 export class Server {
 
     #wss;
-    #users = new Map();
-    #usersCount = 0;
+    #chatUsers = new Map();
+    #currentGame;
 
     constructor(port = 8080) {
         this.#wss = new WebSocketServer({ port });
@@ -26,22 +26,20 @@ export class Server {
 
                     case "subscribe":
 
+                    const game = new Game();
+
                     let user =  { username: data.content, ws: ws }
                         
-                        this.#users.set(ws, user)
-                        this.#usersCount++;
+                        this.#chatUsers.set(ws, user)
+                       
                         console.log(`User subscribed: ${data.content}`)
                         ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
-                        // Each time the number of users reaches 2 or more i will start a timer to add more users under the time pressure.
-                        if ( this.#usersCount >=  2 ) {
-                            console.log("Enough players to start a game");
-                        }
                         break;
 
                     case "message":
 
-                        console.log(`chat message was received from ${this.#users.get(ws).user} and the content is ${data.content}`)
-                        this.broadcast(JSON.stringify({ type: "chat", user: this.#users.get(ws).user, content: data.content }))
+                        console.log(`chat message was received from ${this.#chatUsers.get(ws).user} and the content is ${data.content}`)
+                        this.broadcast(JSON.stringify({ type: "chat", user: this.#chatUsers.get(ws).user, content: data.content }))
                         break;
 
                     default:
@@ -51,8 +49,7 @@ export class Server {
 
             ws.on("close", () => {
                 console.log("Client disconnected");
-                this.#users.delete(ws);
-                this.#usersCount--;
+                this.#chatUsers.delete(ws);
             });
 
         });
@@ -65,7 +62,7 @@ export class Server {
     }
 
     broadcast(message) {
-        for (const user of this.#users.values()) {
+        for (const user of this.#chatUsers.values()) {
             user.ws.send(message);
         }
     }
