@@ -19,6 +19,7 @@ export class Connector {
 
         this.#socket.onmessage = (e) => {
             const data = JSON.parse(e.data)
+            
             switch (data.type){
                 case "subscribed":
                     console.log(`Subscribed as ${data.content}`)
@@ -36,7 +37,15 @@ export class Connector {
                         Framework.virtualize("span", false, {}, {}, [], data.content)
                     ])
 
-                    this.#framework.bridge("append_child", parent, { child: message })
+                    this.#framework.bridge("append_child", parent, { child: message });
+                    break
+                case "time":
+
+                    console.log("time to start: --->", data);
+
+                    break;
+                default:
+                    console.log("socket'smessage not recognized.");
                     
             }
         }

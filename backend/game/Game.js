@@ -6,24 +6,43 @@ export class Game {
     #users;
     #size;
     #started;
-    
+
+
+    // the initial position for players.
+    #positions =
+        {
+            0: [0, 0],
+            1: [12, 12],
+            2: [12, 0],
+            3: [12, 12]
+        }
+
     constructor(socket) {
         this.#socket = socket;
         this.#timeOut = 0;
         this.#battleField = []
         this.#users = []
-        this.size = 0;
+        this.#size = 0;
         this.#started = false;
-        this.createBattleField();
+        // this.createBattleField();
     }
 
-    // 
 
-    setTimer() {
+    startGame(){
+        this.#socket.onmessage("message", (data)=>{
+            switch(data.type){
+                // handle game actions here.
+            }
+        })
+    }
+
+    
+    // Set a timer to start a game.
+    startTimer() {
         const timer = setInterval(() => {
-            this.#timeOut++;
+         
 
-            console.log(`time to start ${this.#timeOut}`);
+            console.log(`time to start ${this.#timeOut++}`);
 
             let message = {
                 type: "time",
@@ -31,10 +50,10 @@ export class Game {
             }
 
             this.broadcast(message)
-            
+
             if (this.#timeOut === 10) {
                 clearInterval(timer);
-                console.log("Timer stopped");
+                console.log("Timer stopped time to start the game.");
             }
 
         }, 1000);
@@ -68,17 +87,27 @@ export class Game {
         console.log(this.#battleField);
     }
 
-    addUser(user) {
-     this.#users.push(user);
-     this.size++;
-     return this.#size < 4 && this.#started;
+    addPlayer(user) {
+        
+        this.#users.push(user);
+        this.#size++;
+
+        console.log("called >>88+++>> ", this.#size);
+        
+
+        if(this.#size >= 2) {
+            this.startTimer()
+        }
+        return this.#size < 4 && !this.#started;
     }
 
-    
-// create a game broadcaster:
+
+    // create a game broadcaster:
     broadcast(message) {
-        for (const user of this.#users.values()) {
-            user.ws.send(message);
+        for (const user of this.#users) {
+            console.log(message);
+            console.log(user.username);
+            user.ws.send(JSON.stringify(message));
         }
     }
 }

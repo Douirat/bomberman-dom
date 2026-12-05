@@ -1,24 +1,20 @@
 export class player {
     #name;
+    #socket;
     #position;
     #lifes;
 
-    #positions =
-        {
-            0: [0, 0],
-            1: [12, 12],
-            2: [12, 0],
-            3: [12, 12]
-        }
+
 
     /**
      * @param {the player's name} name
      * @param {the base 0 index position modolus 4 to map the position of the user within the battle field} position
      * @param {number} [lifes=3]  
     */
-    constructor(name, position, lifes = 3) {
+    constructor(name, socket, position, lifes = 3) {
         this.#name = name;
-        this.position = this.#positions[position % 4];
+        this.socket = socket;
+        this.position = position;
         this.#lifes = lifes;
     }
 
@@ -26,6 +22,10 @@ export class player {
 
     get name(){
         return this.#name
+    }
+
+    get socket(){
+        return this.#socket;
     }
 
     get lifes(){
@@ -55,7 +55,4 @@ export class player {
     getHurt(){
         this.#lifes--
     }
-
-
-
 }

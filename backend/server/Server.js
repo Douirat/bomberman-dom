@@ -1,4 +1,5 @@
 import { WebSocketServer } from "ws";
+import { Game } from "../game/Game.js"
 
 export class Server {
 
@@ -25,12 +26,23 @@ export class Server {
                 switch (data.type){
 
                     case "subscribe":
+                    
+                    // extract the user data.
+                    let user =  { username: data.content, ws: ws };
 
-                    const game = new Game();
-
-                    let user =  { username: data.content, ws: ws }
+                    // if the game is already started or no game is initiated i will instantiate one.
+                    if( this.#currentGame == null ){
+                        this.#currentGame = new Game();
+                        this.#currentGame.addPlayer(user)
                         
+                    } else {
+                        
+                        // add the user to the chat lost to ease chat.
+                        this.#currentGame.addPlayer(user)
                         this.#chatUsers.set(ws, user)
+
+                    }
+
                        
                         console.log(`User subscribed: ${data.content}`)
                         ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
