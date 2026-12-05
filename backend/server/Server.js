@@ -32,9 +32,9 @@ export class Server {
 
                     // if the game is already started or no game is initiated i will instantiate one.
                     if( this.#currentGame == null ){
-                        this.#currentGame = new Game();
+                        this.#currentGame = new Game(this.wws, this);
                         this.#currentGame.addPlayer(user)
-                        
+
                     } else {
                         
                         // add the user to the chat lost to ease chat.

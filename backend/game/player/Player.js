@@ -1,4 +1,4 @@
-export class player {
+export class Player {
     #name;
     #socket;
     #position;
@@ -13,15 +13,15 @@ export class player {
     */
     constructor(name, socket, position, lifes = 3) {
         this.#name = name;
-        this.socket = socket;
-        this.position = position;
+        this.#socket = socket;
+        this.#position = position;
         this.#lifes = lifes;
     }
 
     // getters
 
     get name(){
-        return this.#name
+        return this.#name;
     }
 
     get socket(){
@@ -29,30 +29,40 @@ export class player {
     }
 
     get lifes(){
-        return this.#lifes
+        return this.#lifes;
     }
 
     get position(){
-        return this.#position
+        return this.#position;
     }
 
     moveRight(){
-        this.#position[1]++
+        this.#position[1]++;
     }
 
     moveLeft(){
-        this.#position[1]--
+        this.#position[1]--;
     }
 
     moveUp() {
-        this.#position[0]--
+        this.#position[0]--;
     }
 
     moveDown(){
-        this.position[0]++
+        this.position[0]++;
     }
 
     getHurt(){
-        this.#lifes--
+        this.#lifes--;
+    }
+
+    toString(){
+        let str = `the player is: ${this.#name}, his position vertically is [${this.#position[0]}] and horizontally is [${this.#position[1]}] and lifes --> {${this.#lifes}`
+        console.log(str);
+    }
+
+    broadcast(message){
+        const stringified = JSON.stringify(message);
+        this.socket.send(stringified);
     }
 }
