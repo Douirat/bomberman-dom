@@ -34,6 +34,7 @@ export class Game {
 
         let message = {
             type: "chat",
+            user: "system",
             content: "game has already started"
         }
 

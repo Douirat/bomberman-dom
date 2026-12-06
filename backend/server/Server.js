@@ -1,4 +1,5 @@
 import { WebSocketServer } from "ws";
+import { Timer } from "../time/Timer.js";
 import { Game } from "../game/Game.js"
 import { exec } from 'node:child_process'
 import path from 'node:path'
@@ -23,47 +24,47 @@ export class Server {
             console.log("Client connected");
 
             ws.on("message", (message) => {
-            
+
                 const data = JSON.parse(message.toString())
 
                 console.log(`Received message: ${message.toString()}`)
 
-                switch (data.type){
+                switch (data.type) {
 
                     case "subscribe":
-                    
-                    // extract the user data.
-                    let user =  { username: data.content, ws: ws };
 
-                    // if the game is already started or no game is initiated i will instantiate one.
-                    if( this.#currentGame == null ){
-                        
-                        this.#currentGame = new Game(this);
+                        // extract the user data.
+                        let user = { username: data.content, ws: ws };
 
+                        // if the game is already started or no game is initiated i will instantiate one.
+                        if (this.#currentGame == null) {
+                            this.#currentGame = new Game(this);
+                        }
+
+                            // add the user to the chat lost to ease chat.
                         const isFullOrStarted = this.#currentGame.addPlayer(user)
+                        
 
+                        this.#chatUsers.set(ws, user)
                         // if the game is full or the game has already started empty the variable for others to use it.
-                        if(isFullOrStarted){ // the game has no 
+                        if (isFullOrStarted) { // the game has no 
                             console.log("The game has already started.");
                         }
 
-                    } else {
-                        
-                        // add the user to the chat lost to ease chat.
-                        this.#currentGame.addPlayer(user)
-                        this.#chatUsers.set(ws, user)
-
-                    }
-
-                       
                         console.log(`User subscribed: ${data.content}`)
                         ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
                         break;
 
                     case "message":
 
+                        const now = new Date();
+
+                        const time = now.toLocaleTimeString("en-GB");
+
+                        console.log(time); // 21:08:35
+
                         console.log(`chat message was received from ${this.#chatUsers.get(ws).user} and the content is ${data.content}`)
-                        this.broadcast(JSON.stringify({ type: "chat", user: this.#chatUsers.get(ws).user, content: data.content }))
+                        this.broadcast(JSON.stringify({ type: "chat", time: time, user: this.#chatUsers.get(ws).user, content: data.content }))
                         break;
 
                     default:
@@ -82,7 +83,7 @@ export class Server {
     }
 
     startGame() {
-    
+
     }
 
     broadcast(message) {
@@ -92,11 +93,11 @@ export class Server {
     }
 
 
-beep() {
-  const file = path.join(__dirname, 'test.ogg')
-  exec(`pw-play "${file}"`, (err) => {
-    if (err) console.log('sound error:', err.message)
-  })
-}
+    beep() {
+        const file = path.join(__dirname, 'test.ogg')
+        exec(`pw-play "${file}"`, (err) => {
+            if (err) console.log('sound error:', err.message)
+        })
+    }
 
 }
