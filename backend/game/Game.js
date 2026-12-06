@@ -1,4 +1,5 @@
 import {Player} from "./player/Player.js"
+import { WebSocketServer } from "ws";
 
 export class Game {
     #socket;
@@ -15,13 +16,12 @@ export class Game {
     #positions =
         {
             0: [0, 0],
-            1: [12, 12],
+            1: [0, 12],
             2: [12, 0],
             3: [12, 12]
         }
 
-    constructor(socket, server) {
-        this.#socket = socket;
+    constructor(server) {
         this.#timeOut = 0;
         this.#battleField = []
         this.#size = 0;
@@ -40,12 +40,8 @@ export class Game {
 
         this.broadcast(message)
 
-        
-        this.#socket.onmessage("message", (data)=>{
-            switch(data.type){
-                // handle game actions here.
-            }
-        })
+        this.#server.beep();
+
     }
 
     

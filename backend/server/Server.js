@@ -1,5 +1,10 @@
 import { WebSocketServer } from "ws";
 import { Game } from "../game/Game.js"
+import { exec } from 'node:child_process'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export class Server {
 
@@ -32,7 +37,9 @@ export class Server {
 
                     // if the game is already started or no game is initiated i will instantiate one.
                     if( this.#currentGame == null ){
-                        this.#currentGame = new Game(this.wws, this);
+                        
+                        this.#currentGame = new Game(this);
+
                         this.#currentGame.addPlayer(user)
 
                     } else {
@@ -78,4 +85,13 @@ export class Server {
             user.ws.send(message);
         }
     }
+
+
+beep() {
+  const file = path.join(__dirname, 'test.ogg')
+  exec(`pw-play "${file}"`, (err) => {
+    if (err) console.log('sound error:', err.message)
+  })
+}
+
 }
