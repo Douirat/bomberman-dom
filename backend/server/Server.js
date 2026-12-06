@@ -40,7 +40,12 @@ export class Server {
                         
                         this.#currentGame = new Game(this);
 
-                        this.#currentGame.addPlayer(user)
+                        const isFullOrStarted = this.#currentGame.addPlayer(user)
+
+                        // if the game is full or the game has already started empty the variable for others to use it.
+                        if(isFullOrStarted){ // the game has no 
+                            console.log("The game has already started.");
+                        }
 
                     } else {
                         

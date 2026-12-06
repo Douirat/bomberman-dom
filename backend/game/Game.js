@@ -2,13 +2,12 @@ import {Player} from "./player/Player.js"
 import { WebSocketServer } from "ws";
 
 export class Game {
-    #socket;
+    #server;
     #timeOut;
     #battleField;
     #players = new Map();
     #size;
     #started;
-    #server;
     #marker = 0;
 
 
@@ -22,11 +21,11 @@ export class Game {
         }
 
     constructor(server) {
+        this.#server = server;
         this.#timeOut = 0;
         this.#battleField = []
         this.#size = 0;
         this.#started = false;
-        this.#server = server;
     }
 
 
@@ -99,11 +98,10 @@ export class Game {
     addPlayer(user) {
         
         
-        console.log("called >>88+++>> ", this.#size);
-        
         let player = new Player(user.username, user.ws, this.#positions[this.#marker++ % 4]);
         
-        player.toString()
+        // player.toString()
+        
         this.#players.set(player.name , player);
         this.#size++;
 
