@@ -1,9 +1,10 @@
 import { WebSocketServer } from "ws";
-import { Timer } from "../time/Timer.js";
 import { Game } from "../game/Game.js"
+import { Message } from "./message/Message.js";
 import { exec } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { lookup } from "node:dns/promises";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -46,25 +47,36 @@ export class Server {
                         
 
                         this.#chatUsers.set(ws, user)
+
+                        for(const user of this.#chatUsers.values()){
+                            console.log(user);
+                            
+                        }
+
                         // if the game is full or the game has already started empty the variable for others to use it.
                         if (isFullOrStarted) { // the game has no 
                             console.log("The game has already started.");
                         }
 
-                        console.log(`User subscribed: ${data.content}`)
-                        ws.send(JSON.stringify({ type: "subscribed", content: data.content }))
+                        // console.log(`User subscribed: ${data.content}`)
+
+                        let message = new Message("subscribed", data.content);
+
+                        console.log(message.toString());
+                        
+
+                        ws.send(message.toString());
+                    
                         break;
 
                     case "message":
 
-                        const now = new Date();
-
-                        const time = now.toLocaleTimeString("en-GB");
-
-                        console.log(time); // 21:08:35
-
                         console.log(`chat message was received from ${this.#chatUsers.get(ws).user} and the content is ${data.content}`)
-                        this.broadcast(JSON.stringify({ type: "chat", time: time, user: this.#chatUsers.get(ws).user, content: data.content }))
+
+                        let chatMessage = new Message("chat", data.content, this.#chatUsers.get(ws).user)
+                        console.log(chatMessage);
+                        
+                        this.broadcast(chatMessage.toString())
                         break;
 
                     default:
