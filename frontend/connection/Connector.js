@@ -26,14 +26,15 @@ export class Connector {
                     this.#framework.navigate("/chat")
                     break;
                 case "chat":
-                    console.log(`Received chat message from ${data.user}: ${data.content}`)
+                    console.log(`Received chat message at: ${data.time} from ${data.user}: ${data.content}`)
 
                     const parent = this.#framework.CurrentVNode.children.find(child => child.tag === "div" && child.properties.id === "chat-messages");
                     
                     // console.log("Parent node: -----> ", parent);
 
                     const message = Framework.virtualize("div", false, {"class": "message"}, {}, [
-                        Framework.virtualize("strong", false, {}, {}, [], `${data.user}: `),
+                        Framework.virtualize("strong", false, {}, {}, [], `${data.time}: `),
+                        Framework.virtualize("span", false, {}, {}, [], `${data.user}: `),
                         Framework.virtualize("span", false, {}, {}, [], data.content)
                     ])
 
