@@ -9,7 +9,7 @@ export class Connector {
         this.#framework = framework
         this.#path = path
     }
-    
+
     connect() {
 
         this.#socket = new WebSocket(this.#path)
@@ -19,22 +19,33 @@ export class Connector {
 
         this.#socket.onmessage = (e) => {
             const data = JSON.parse(e.data)
-            
-            switch (data.type){
+                // console.log("----->> ", data);
+                
+            switch (data.type) {
                 case "subscribed":
-                    console.log(`Subscribed as ${data.content}`)
+                    console.log("Subscribed as", data)
                     this.#framework.navigate("/chat")
                     break;
                 case "chat":
-                    console.log(`Received chat message at: ${data.time} from ${data.user}: ${data.content}`)
+
+                    /**
+                    * data will arrive as such:
+                    * return JSON.stringify({
+                    * type: this.#type,
+                    * time: this.#time,
+                    * username: this.#username,
+                    * content: this.content
+                    * })
+                     */
+                    console.log("--->Received chat message at: ", data)
 
                     const parent = this.#framework.CurrentVNode.children.find(child => child.tag === "div" && child.properties.id === "chat-messages");
-                    
+
                     // console.log("Parent node: -----> ", parent);
 
-                    const message = Framework.virtualize("div", false, {"class": "message"}, {}, [
+                    const message = Framework.virtualize("div", false, { "class": "message" }, {}, [
                         Framework.virtualize("strong", false, {}, {}, [], `${data.time}: `),
-                        Framework.virtualize("span", false, {}, {}, [], `${data.user}: `),
+                        Framework.virtualize("span", false, {}, {}, [], `${data.username}: `),
                         Framework.virtualize("span", false, {}, {}, [], data.content)
                     ])
 
@@ -47,7 +58,7 @@ export class Connector {
                     break;
                 default:
                     console.log("socket'smessage not recognized.");
-                    
+
             }
         }
 
@@ -62,7 +73,7 @@ export class Connector {
 
     sendMessage(message) {
         if (this.#socket && this.#socket.readyState === WebSocket.OPEN) {
-            this.#socket.send(JSON.stringify({type: message.type, content: message.content}))
+            this.#socket.send(JSON.stringify({ type: message.type, content: message.content }))
         } else {
             console.error("WebSocket is not open. Unable to send message.")
         }

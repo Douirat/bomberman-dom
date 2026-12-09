@@ -62,7 +62,7 @@ export class Player {
     }
 
     broadcast(message){
-        const stringified = JSON.stringify(message);
-        this.socket.send(stringified);
+        // const stringified = JSON.stringify(message);
+        this.socket.send(message);
     }
 }

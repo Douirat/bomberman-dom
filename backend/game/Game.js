@@ -1,5 +1,5 @@
 import {Player} from "./player/Player.js"
-import { WebSocketServer } from "ws";
+import { Message } from "../server/message/Message.js";
 
 export class Game {
     #server;
@@ -32,13 +32,9 @@ export class Game {
     startGame(){
         console.log("game has already started");
 
-        let message = {
-            type: "chat",
-            user: "system",
-            content: "game has already started"
-        }
+        let message = new Message("chat", "Game has already started", "system")
 
-        this.broadcast(message)
+        this.broadcast(message.toString())
 
         this.#server.beep();
 
@@ -52,15 +48,17 @@ export class Game {
 
             console.log(`time to start ${this.#timeOut++}`);
 
-            let message = {
-                type: "time",
-                content: `${this.#timeOut}`
-            }
+ 
 
-            this.broadcast(message)
+            let message = new Message("time", this.#timeOut.toString(), "system")
+
+            
+
+            this.broadcast(message.toString())
 
             if (this.#timeOut === 10) {
                 clearInterval(timer);
+                this.#timeOut = 0;
                 console.log("Timer stopped time to start the game.");
                 this.startGame()
             }

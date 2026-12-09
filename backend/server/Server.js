@@ -37,21 +37,23 @@ export class Server {
                         // extract the user data.
                         let user = { username: data.content, ws: ws };
 
-                        // if the game is already started or no game is initiated i will instantiate one.
+                        // if the game is already started or no game is initiated  i will instantiate one.
                         if (this.#currentGame == null) {
                             this.#currentGame = new Game(this);
                         }
 
-                            // add the user to the chat lost to ease chat.
+                        // add the user to the chat lost to ease chat.
                         const isFullOrStarted = this.#currentGame.addPlayer(user)
-                        
+
 
                         this.#chatUsers.set(ws, user)
 
-                        for(const user of this.#chatUsers.values()){
-                            console.log(user);
-                            
+                        console.log("--------------------");
+                        for (const user of this.#chatUsers.values()) {
+                            console.log("iiiiiiiiiii", user);
                         }
+                        console.log("--------------------");
+
 
                         // if the game is full or the game has already started empty the variable for others to use it.
                         if (isFullOrStarted) { // the game has no 
@@ -63,19 +65,19 @@ export class Server {
                         let message = new Message("subscribed", data.content);
 
                         console.log(message.toString());
-                        
+
 
                         ws.send(message.toString());
-                    
+
                         break;
 
                     case "message":
 
-                        console.log(`chat message was received from ${this.#chatUsers.get(ws).user} and the content is ${data.content}`)
+                        console.log(`chat message was received from ${this.#chatUsers.get(ws).username} and the content is ${data.content}`)
+                        let username =  this.#chatUsers.get(ws).username;
+                        let chatMessage = new Message("chat", data.content, username)
+                        console.log(chatMessage.toString());
 
-                        let chatMessage = new Message("chat", data.content, this.#chatUsers.get(ws).user)
-                        console.log(chatMessage);
-                        
                         this.broadcast(chatMessage.toString())
                         break;
 
