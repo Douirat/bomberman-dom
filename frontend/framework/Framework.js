@@ -251,28 +251,74 @@ export class Framework {
 
             case TransactionType.REMOVE_CHILD:
 
+                        const ind = parent.children.indexOf(payload.child);
+                        
+                        if (ind !== -1) {
+                            
+                            parent.children[ind] = payload.newChild;
+                            
+                            const current = this.#routes.get(this.#currentPath);
+                            const old = this.#originals.get(this.#currentPath);
+                            
+                            console.log("CUIOLD", current);
+                            console.log("CUIOLD", old);
+                            
+                            
+                            const patches = this.diff(old, current);
+                            
+                            console.log("patches --->", patches);
+                            
+                            
+                            this.reconcile(
+                                patches,
+                                Framework.VNodeToHTML.get(current)
+                            );
+                            
+                            this.#originals.set(
+                                this.#currentPath,
+                                current.clone()
+                            );
+                            
+                        }
+                
+
                 break;
 
             case TransactionType.REPLACE_CHILD:
-                if (parent instanceof VNode && payload.child instanceof VNode && payload.newChild instanceof VNode) {
+
+             
                     const index = parent.children.indexOf(payload.child);
 
+                    console.log("indext ", index);
+                    
+
                     if (index !== -1) {
-                        parent.children.splice(index, 1, payload.newChild);
+
+                        parent.children[index] = payload.newChild;
+
                         const current = this.#routes.get(this.#currentPath);
                         const old = this.#originals.get(this.#currentPath);
 
-                        console.log("current", current);
-                        console.log("old", old);
-                        
+                        console.log("CUIOLD", current);
+                            console.log("CUIOLD", old);
                         
 
                         const patches = this.diff(old, current);
-                        this.reconcile(patches, Framework.VNodeToHTML.get(current));
-                    }
-                }
 
-                console.log("time to replace a child: ", payload);
+                        console.log("patches --->", patches);
+                        
+
+                        this.reconcile(
+                            patches,
+                            Framework.VNodeToHTML.get(current)
+                        );
+
+                        this.#originals.set(
+                            this.#currentPath,
+                            current.clone()
+                        );
+                    
+                }
 
                 break;
 
@@ -365,29 +411,69 @@ export class Framework {
  */
 
     diff(oldNode, newNode) {
-        if (!oldNode) return { change: "create", node: newNode }
-        if (!newNode) return { change: "remove" }
-        if (oldNode?.tag != newNode?.tag) return { change: "replace", node: newNode }
-        if (!oldNode.tag && !newNode.tag && oldNode !== newNode) return { change: 'text', text: newNode };
 
+        if (!oldNode)
+            return { change: "create", node: newNode };
+
+        if (!newNode)
+            return { change: "remove" };
+
+        // Different logical nodes
+        if (oldNode.id !== newNode.id)
+            return { change: "replace", node: newNode };
+
+        // Different HTML elements
+        if (oldNode.tag !== newNode.tag)
+            return { change: "replace", node: newNode };
+
+        // Different text content
+        if (oldNode.text !== newNode.text) {
+            return {
+                change: "text",
+                text: newNode.text
+            };
+        }
+
+        // Different attributes
         if (oldNode.attrs && newNode.attrs) {
-            for (let key in newNode.attrs) {
+            for (const key in newNode.attrs) {
                 if (newNode.attrs[key] !== oldNode.attrs[key]) {
-                    return { change: "attributes", node: newNode }
+                    return {
+                        change: "attributes",
+                        node: newNode
+                    };
                 }
             }
         }
 
-        const patches = []
-        const childLength = Math.max(oldNode.children.length, newNode.children.length);
-        for (let i = 0; i < childLength; i++) {
-            patches.push(this.diff(oldNode?.children[i], newNode?.children[i]))
-        }
-        if (patches.length > 0) {
-            return { change: "update", childs: patches }
-        }
-    }
+        // Compare children recursively
+        const patches = [];
 
+        const childLength = Math.max(
+            oldNode.children.length,
+            newNode.children.length
+        );
+
+        for (let i = 0; i < childLength; i++) {
+            const patch = this.diff(
+                oldNode.children[i],
+                newNode.children[i]
+            );
+
+            patches.push(patch);
+        }
+
+        const changes = patches.filter(Boolean);
+
+        if (changes.length > 0) {
+            return {
+                change: "update",
+                childs: patches
+            };
+        }
+
+        return null;
+    }
 
     /**
      *  Reconciles the differences between the old and new virtual DOM nodes and updates the real DOM accordingly.

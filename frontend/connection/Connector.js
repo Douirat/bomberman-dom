@@ -57,9 +57,13 @@ export class Connector {
 
                     let par = this.#framework.CurrentVNode;
                     let child = par.children.find(child => child.tag == "div" && child.properties.id == "timer");
-                    let newChild = Framework.virtualize("div", false, {id: "timer"}, {}, [], data.content.toString());
+                    let newChild =  Framework.virtualize("div", false,{"id": "timer"}, {}, [], data.content);
 
                     this.#framework.bridge("replace_child", par, {child: child, newChild: newChild})
+
+                    if(data.content == 10){
+                     this.#framework.bridge("remove_child", par, {child: child, newChild: null})
+                    }
 
                     break;
                 default:
