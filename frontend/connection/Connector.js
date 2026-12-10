@@ -53,7 +53,13 @@ export class Connector {
                     break
                 case "time":
 
-                    console.log("time to start: --->", data);
+                    console.log("time to start: --->", data.content);
+
+                    let par = this.#framework.CurrentVNode;
+                    let child = par.children.find(child => child.tag == "div" && child.properties.id == "timer");
+                    let newChild = Framework.virtualize("div", false, {id: "timer"}, {}, [], data.content.toString());
+
+                    this.#framework.bridge("replace_child", par, {child: child, newChild: newChild})
 
                     break;
                 default:

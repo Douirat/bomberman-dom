@@ -80,7 +80,7 @@ export class Framework {
 
 
     render() {
-        
+
         let element = this.#routes.get(this.#currentPath);
         if (!element) {
             element = this.#routes.get(this.#notFound);
@@ -254,6 +254,25 @@ export class Framework {
                 break;
 
             case TransactionType.REPLACE_CHILD:
+                if (parent instanceof VNode && payload.child instanceof VNode && payload.newChild instanceof VNode) {
+                    const index = parent.children.indexOf(payload.child);
+
+                    if (index !== -1) {
+                        parent.children.splice(index, 1, payload.newChild);
+                        const current = this.#routes.get(this.#currentPath);
+                        const old = this.#originals.get(this.#currentPath);
+
+                        console.log("current", current);
+                        console.log("old", old);
+                        
+                        
+
+                        const patches = this.diff(old, current);
+                        this.reconcile(patches, Framework.VNodeToHTML.get(current));
+                    }
+                }
+
+                console.log("time to replace a child: ", payload);
 
                 break;
 
