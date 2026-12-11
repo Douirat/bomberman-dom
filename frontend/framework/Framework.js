@@ -251,73 +251,79 @@ export class Framework {
 
             case TransactionType.REMOVE_CHILD:
 
-                        const ind = parent.children.indexOf(payload.child);
-                        
-                        if (ind !== -1) {
-                            
-                            parent.children[ind] = payload.newChild;
-                            
-                            const current = this.#routes.get(this.#currentPath);
-                            const old = this.#originals.get(this.#currentPath);
-                            
-                            console.log("CUIOLD", current);
-                            console.log("CUIOLD", old);
-                            
-                            
-                            const patches = this.diff(old, current);
-                            
-                            console.log("patches --->", patches);
-                            
-                            
-                            this.reconcile(
-                                patches,
-                                Framework.VNodeToHTML.get(current)
-                            );
-                            
-                            this.#originals.set(
-                                this.#currentPath,
-                                current.clone()
-                            );
-                            
-                        }
+
+                // const index = parent.children.indexOf(payload.child);
+
+                // console.log("indext ", index);
+
+
+                // if (index !== -1) {
+
                 
+
+                parent.children = parent.children.filter(child => child != payload.child)
+
+                console.log("parent filtered ", parent, "paayload ", payload);
+                
+
+                const current = this.#routes.get(this.#currentPath);
+                const old = this.#originals.get(this.#currentPath);
+
+               
+
+                const patches = this.diff(old, current);
+
+                console.log("patches --->", patches);
+
+
+                this.reconcile(
+                    patches,
+                    Framework.VNodeToHTML.get(current)
+                );
+
+                this.#originals.set(
+                    this.#currentPath,
+                    current.clone()
+                );
+
+
 
                 break;
 
             case TransactionType.REPLACE_CHILD:
 
-             
-                    const index = parent.children.indexOf(payload.child);
 
-                    console.log("indext ", index);
-                    
+                const index = parent.children.indexOf(payload.child);
 
-                    if (index !== -1) {
+                console.log("indext ", index);
 
-                        parent.children[index] = payload.newChild;
 
-                        const current = this.#routes.get(this.#currentPath);
-                        const old = this.#originals.get(this.#currentPath);
+                if (index !== -1) {
 
-                        console.log("CUIOLD", current);
-                            console.log("CUIOLD", old);
-                        
+                    parent.children[index] = payload.newChild;
 
-                        const patches = this.diff(old, current);
+                    const current = this.#routes.get(this.#currentPath);
+                    const old = this.#originals.get(this.#currentPath);
 
-                        console.log("patches --->", patches);
-                        
+                    console.log("CUIOLD", current);
+                    console.log("CUIOLD", old);
 
-                        this.reconcile(
-                            patches,
-                            Framework.VNodeToHTML.get(current)
-                        );
 
-                        this.#originals.set(
-                            this.#currentPath,
-                            current.clone()
-                        );
-                    
+                    const patches = this.diff(old, current);
+
+                    console.log("patches --->", patches);
+
+
+                    this.reconcile(
+                        patches,
+                        Framework.VNodeToHTML.get(current)
+                    );
+
+                    this.#originals.set(
+                        this.#currentPath,
+                        current.clone()
+                    );
+
                 }
 
                 break;

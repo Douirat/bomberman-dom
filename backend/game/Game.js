@@ -30,7 +30,7 @@ export class Game {
 
 
     startGame(){
-        console.log("game has already started");
+        // console.log("game has already started");
 
         let message = new Message("chat", "Game has already started", "system")
 
@@ -46,9 +46,10 @@ export class Game {
         const timer = setInterval(() => {
          
 
-            console.log(`time to start ${this.#timeOut++}`);
+            // console.log(`time to start ${this.#timeOut++}`);
 
- 
+            
+            this.#timeOut++;
 
             let message = new Message("time", this.#timeOut.toString(), "system")
 
@@ -59,7 +60,7 @@ export class Game {
             if (this.#timeOut === 10) {
                 clearInterval(timer);
                 this.#timeOut = 0;
-                console.log("Timer stopped time to start the game.");
+                // console.log("Timer stopped time to start the game.");
                 this.startGame()
             }
 
@@ -115,8 +116,8 @@ export class Game {
     // create a game broadcaster:
     broadcast(message) {
         for (const player of this.#players.values()) {
-            console.log(message);
-            console.log(player.name);
+            // console.log(message);
+            // console.log(player.name);
             player.broadcast(message)
         }
     }

@@ -19,11 +19,11 @@ export class Connector {
 
         this.#socket.onmessage = (e) => {
             const data = JSON.parse(e.data)
-                // console.log("----->> ", data);
-                
+            // console.log("----->> ", data);
+
             switch (data.type) {
                 case "subscribed":
-                    console.log("Subscribed as", data)
+                    // console.log("Subscribed as", data)
                     this.#framework.navigate("/chat")
                     break;
                 case "chat":
@@ -53,18 +53,19 @@ export class Connector {
                     break
                 case "time":
 
-                    console.log("time to start: --->", data.content);
+                    // console.log("time to start: --->", data.content);
 
                     let par = this.#framework.CurrentVNode;
                     let child = par.children.find(child => child.tag == "div" && child.properties.id == "timer");
-                    let newChild =  Framework.virtualize("div", false,{"id": "timer"}, {}, [], data.content);
+                    let newChild = Framework.virtualize("div", false, { "id": "timer" }, {}, [], data.content);
 
-                    this.#framework.bridge("replace_child", par, {child: child, newChild: newChild})
+                    this.#framework.bridge("replace_child", par, { child: child, newChild: newChild })
 
-                    if(data.content == 10){
-                     this.#framework.bridge("remove_child", par, {child: child, newChild: null})
+                    if (data.content == 10) {
+                        child = par.children.find(child => child.tag == "div" && child.properties.id == "timer");
+                        this.#framework.bridge("remove_child", par, { child: child, newChild: {} })
                     }
-
+  
                     break;
                 default:
                     console.log("socket'smessage not recognized.");

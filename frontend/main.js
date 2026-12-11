@@ -24,7 +24,7 @@ export function Subscription() {
                 const form = document.getElementById("subscription-form")
                 const usernameInput = form.querySelector("input[name='username']").value.trim()
                 if (usernameInput) {
-                    console.log(`username submitted: ${usernameInput}`)
+                    // console.log(`username submitted: ${usernameInput}`)
                     connector.subscribe(usernameInput)
                 }
             }

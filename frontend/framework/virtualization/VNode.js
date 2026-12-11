@@ -87,6 +87,10 @@ export class VNode {
         this.#parent = value;
     }
 
+    set children(childs){
+        this.#children = childs;
+    }
+
     addProperty(key, value) {
         this.#properties[key] = value;
     }
