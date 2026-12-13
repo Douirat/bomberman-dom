@@ -31,6 +31,7 @@ export class Game {
 
     startGame(){
         // console.log("game has already started");
+        this.#started = true;
 
         let message = new Message("chat", "Game has already started", "system")
 
@@ -44,16 +45,10 @@ export class Game {
     // Set a timer to start a game.
     startTimer() {
         const timer = setInterval(() => {
-         
 
-            // console.log(`time to start ${this.#timeOut++}`);
-
-            
             this.#timeOut++;
 
             let message = new Message("time", this.#timeOut.toString(), "system")
-
-            
 
             this.broadcast(message.toString())
 
@@ -99,8 +94,7 @@ export class Game {
         
         
         let player = new Player(user.username, user.ws, this.#positions[this.#marker++ % 4]);
-        
-        // player.toString()
+    
         
         this.#players.set(player.name , player);
         this.#size++;

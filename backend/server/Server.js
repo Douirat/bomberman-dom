@@ -13,6 +13,7 @@ export class Server {
     #wss;
     #chatUsers = new Map();
     #currentGame;
+    #games = []
 
     constructor(port = 8080) {
         this.#wss = new WebSocketServer({ port });
@@ -50,7 +51,7 @@ export class Server {
 
                         console.log("--------------------");
                         for (const user of this.#chatUsers.values()) {
-                            console.log("iiiiiiiiiii", user);
+                            console.log(">>------->>", user.username);
                         }
                         console.log("--------------------");
 
@@ -58,6 +59,9 @@ export class Server {
                         // if the game is full or the game has already started empty the variable for others to use it.
                         if (isFullOrStarted) { // the game has no 
                             console.log("The game has already started.");
+                            const cur = this.#currentGame
+                            this.#games.push(cur)
+                            this.#currentGame = new Game(this);
                         }
 
                         // console.log(`User subscribed: ${data.content}`)
