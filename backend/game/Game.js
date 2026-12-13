@@ -1,13 +1,14 @@
-import {Player} from "./player/Player.js"
-import { Message } from "../server/message/Message.js";
+import { Player } from "./player/Player.js"
+import { Message } from "../server/message/Message.js";g
 
 export class Game {
+    #id;
     #server;
     #timeOut;
     #battleField;
     #players = new Map();
     #size;
-    #started;
+    #isFull;
     #marker = 0;
 
 
@@ -25,13 +26,13 @@ export class Game {
         this.#timeOut = 0;
         this.#battleField = []
         this.#size = 0;
-        this.#started = false;
+        this.#isFull = false;
     }
 
 
-    startGame(){
+    startGame() {
         // console.log("game has already started");
-        this.#started = true;
+        this.#isFull = true;
 
         let message = new Message("chat", "Game has already started", "system")
 
@@ -41,7 +42,7 @@ export class Game {
 
     }
 
-    
+
     // Set a timer to start a game.
     startTimer() {
         const timer = setInterval(() => {
@@ -91,19 +92,25 @@ export class Game {
     }
 
     addPlayer(user) {
-        
-        
-        let player = new Player(user.username, user.ws, this.#positions[this.#marker++ % 4]);
-    
-        
-        this.#players.set(player.name , player);
+
+
+        let player = new Player(
+            user.username,
+            user.ws,
+            this.#positions[this.#marker++ % 4]
+        );
+
+
+        this.#players.set(player.name, player);
         this.#size++;
 
-        if(this.#size >= 2) {
-            this.startTimer()
+        if (this.#size == 2) {
+            this.startTimer();
         }
 
-        return this.#size < 4 && !this.#started;
+        if(this.#players.size == 4){
+            this.#isFull = true;
+        }
     }
 
 
@@ -114,5 +121,10 @@ export class Game {
             // console.log(player.name);
             player.broadcast(message)
         }
+    }
+
+    // getters
+    get isFull(){
+        return this.#isFull;
     }
 }

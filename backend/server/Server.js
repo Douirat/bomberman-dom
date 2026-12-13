@@ -35,50 +35,38 @@ export class Server {
 
                     case "subscribe":
 
-                        // extract the user data.
-                        let user = { username: data.content, ws: ws };
+                        const user = {
+                            username: data.content,
+                            ws
+                        };
 
-                        // if the game is already started or no game is initiated  i will instantiate one.
-                        if (this.#currentGame == null) {
+                        if (!this.#currentGame) {
                             this.#currentGame = new Game(this);
                         }
 
-                        // add the user to the chat lost to ease chat.
-                        const isFullOrStarted = this.#currentGame.addPlayer(user)
+                        this.#currentGame.addPlayer(user);
 
 
-                        this.#chatUsers.set(ws, user)
+                        this.#chatUsers.set(ws, user);
 
-                        console.log("--------------------");
-                        for (const user of this.#chatUsers.values()) {
-                            console.log(">>------->>", user.username);
-                        }
-                        console.log("--------------------");
+                        if (this.#currentGame.isFull) {
 
+                            const completedLobby = this.#currentGame;
 
-                        // if the game is full or the game has already started empty the variable for others to use it.
-                        if (isFullOrStarted) { // the game has no 
-                            console.log("The game has already started.");
-                            const cur = this.#currentGame
-                            this.#games.push(cur)
-                            this.#currentGame = new Game(this);
+                            this.#games.push(completedLobby);
+
+                            this.#currentGame = null;
                         }
 
-                        // console.log(`User subscribed: ${data.content}`)
-
-                        let message = new Message("subscribed", data.content);
-
-                        console.log(message.toString());
-
-
-                        ws.send(message.toString());
+                        ws.send(new Message("subscribed", data.content).toString());
 
                         break;
+
 
                     case "message":
 
                         console.log(`chat message was received from ${this.#chatUsers.get(ws).username} and the content is ${data.content}`)
-                        let username =  this.#chatUsers.get(ws).username;
+                        let username = this.#chatUsers.get(ws).username;
                         let chatMessage = new Message("chat", data.content, username)
                         console.log(chatMessage.toString());
 
