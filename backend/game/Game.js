@@ -1,5 +1,5 @@
 import { Player } from "./player/Player.js"
-import { Message } from "../server/message/Message.js";g
+import { Message } from "../server/message/Message.js";
 
 export class Game {
     #id;
@@ -27,12 +27,13 @@ export class Game {
         this.#battleField = []
         this.#size = 0;
         this.#isFull = false;
+        console.log('new game');
+        
     }
 
 
     startGame() {
         // console.log("game has already started");
-        this.#isFull = true;
 
         let message = new Message("chat", "Game has already started", "system")
 
@@ -56,11 +57,13 @@ export class Game {
             if (this.#timeOut === 10) {
                 clearInterval(timer);
                 this.#timeOut = 0;
+                this.#isFull = true;
                 // console.log("Timer stopped time to start the game.");
                 this.startGame()
             }
 
         }, 1000);
+
     }
 
     createBattleField() {
@@ -100,9 +103,14 @@ export class Game {
             this.#positions[this.#marker++ % 4]
         );
 
+        player.toString()
+        
+
 
         this.#players.set(player.name, player);
         this.#size++;
+        console.log('the size of the game is: ', this.#size);
+        
 
         if (this.#size == 2) {
             this.startTimer();

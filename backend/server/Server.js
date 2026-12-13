@@ -4,7 +4,7 @@ import { Message } from "./message/Message.js";
 import { exec } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { lookup } from "node:dns/promises";
+
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -40,25 +40,7 @@ export class Server {
                             ws
                         };
 
-                        if (!this.#currentGame) {
-                            this.#currentGame = new Game(this);
-                        }
-
-                        this.#currentGame.addPlayer(user);
-
-
-                        this.#chatUsers.set(ws, user);
-
-                        if (this.#currentGame.isFull) {
-
-                            const completedLobby = this.#currentGame;
-
-                            this.#games.push(completedLobby);
-
-                            this.#currentGame = null;
-                        }
-
-                        ws.send(new Message("subscribed", data.content).toString());
+                        this.subscribe(user, data)
 
                         break;
 
@@ -88,14 +70,37 @@ export class Server {
         console.log("WebSocket server running on port " + this.#wss.options.port);
     }
 
-    startGame() {
-
-    }
 
     broadcast(message) {
         for (const user of this.#chatUsers.values()) {
             user.ws.send(message);
         }
+    }
+
+    // subscribe:
+    subscribe(user, data) {
+
+        if (!this.#currentGame) {
+            this.#currentGame = new Game(this);
+        }
+
+        
+        if (this.#currentGame.isFull) {
+
+            const completedLobby = this.#currentGame;
+
+            this.#games.push(completedLobby);
+
+            this.#currentGame = new Game(this);
+        }
+
+        this.#currentGame.addPlayer(user);
+
+
+        this.#chatUsers.set(user.ws, user);
+
+
+        user.ws.send(new Message("subscribed", data.content).toString());
     }
 
 
