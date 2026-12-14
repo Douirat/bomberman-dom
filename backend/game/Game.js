@@ -141,8 +141,8 @@ export class Game {
     // game objectifier:
     objectify(){
         let participants = [];
-        for (let participant in this.#players){
-            participant.push(participant)
+        for (let participant of this.#players.values()){
+            participants.push(participant.objectify())
         }
 
         this.createBattleField();
