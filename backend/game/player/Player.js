@@ -62,7 +62,15 @@ export class Player {
     }
 
     broadcast(message){
-        // const stringified = JSON.stringify(message);
-        this.socket.send(message);
+        this.socket.send();
+    }
+
+    objectify(){
+    let player = {
+            name: this.#name,
+            position: this.#position,
+            lifes: this.#lifes
+        }
+        return player
     }
 }

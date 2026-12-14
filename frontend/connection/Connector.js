@@ -65,8 +65,11 @@ export class Connector {
                         child = par.children.find(child => child.tag == "div" && child.properties.id == "timer");
                         this.#framework.bridge("remove_child", par, { child: child, newChild: {} })
                     }
-  
                     break;
+                    case "game":
+                        console.log("game data: ", data);
+                        
+                        this.#framework.navigate('/game');
                 default:
                     console.log("socket'smessage not recognized.");
 

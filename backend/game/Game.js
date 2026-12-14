@@ -24,11 +24,9 @@ export class Game {
     constructor(server) {
         this.#server = server;
         this.#timeOut = 0;
-        this.#battleField = []
         this.#size = 0;
+        this.#battleField = []
         this.#isFull = false;
-        console.log('new game');
-        
     }
 
 
@@ -37,8 +35,14 @@ export class Game {
 
         let message = new Message("chat", "Game has already started", "system")
 
-        this.broadcast(message.toString())
-        
+        this.broadcast(message);
+
+
+        let game = this.objectify();
+
+        message = new Message("game", game, "bomberman");
+
+        this.broadcast(message);
 
         this.#server.beep();
 
@@ -53,7 +57,7 @@ export class Game {
 
             let message = new Message("time", this.#timeOut.toString(), "system")
 
-            this.broadcast(message.toString())
+            this.broadcast(message)
 
             if (this.#timeOut === 10) {
                 clearInterval(timer);
@@ -92,7 +96,6 @@ export class Game {
                 }
             }
         }
-        console.log(this.#battleField);
     }
 
     addPlayer(user) {
@@ -126,14 +129,29 @@ export class Game {
     // create a game broadcaster:
     broadcast(message) {
         for (const player of this.#players.values()) {
-            // console.log(message);
-            // console.log(player.name);
-            player.broadcast(message)
+            player.broadcast(message.toString())
         }
     }
 
     // getters
     get isFull(){
         return this.#isFull;
+    }
+
+    // game objectifier:
+    objectify(){
+        let participants = [];
+        for (let participant in this.#players){
+            participant.push(participant)
+        }
+
+        this.createBattleField();
+        
+
+        let obj = {
+            players: participants,
+            field: this.#battleField,
+        }
+        return obj;
     }
 }

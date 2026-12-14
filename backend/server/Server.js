@@ -27,9 +27,9 @@ export class Server {
 
             ws.on("message", (message) => {
 
-                const data = JSON.parse(message.toString())
+                const data = JSON.parse(message)
 
-                console.log(`Received message: ${message.toString()}`)
+                // console.log(`Received message: ${message.toString()}`)
 
                 switch (data.type) {
 

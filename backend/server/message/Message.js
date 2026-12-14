@@ -1,3 +1,4 @@
+
 export class Message {
     #type;
     #time;
@@ -50,12 +51,16 @@ export class Message {
     }
 
     toString() {
-        return JSON.stringify({
+       let obj = {
             type: this.#type,
             time: this.#time,
             username: this.#username,
             content: this.content
-        })
+        }
+
+        JSON.stringify(obj)
+        console.log("stringified message %s\n", JSON.stringify(obj));
+        return obj;
     }
 
 }
