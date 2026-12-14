@@ -5,7 +5,7 @@ export class VNode {
 
 
 
-    #parent;
+    #isParent;
     #key;
     #tag;
     #properties;
@@ -16,7 +16,7 @@ export class VNode {
 
     constructor(
         tag,
-        parent = false,
+        isParent = false,
         properties = {},
         events = {},
         children = [],
@@ -24,7 +24,7 @@ export class VNode {
     ) {
         this.#key = `node-${VNode.#nextKey++}`;
         this.#tag = tag;
-        this.parent = parent;
+        this.#isParent = isParent;
         this.#properties = properties;
         this.#events = events;
         this.#children = children;
@@ -40,8 +40,8 @@ export class VNode {
         return this.#tag;
     }
 
-    get parent() {
-        return this.#parent
+    get isParent() {
+        return this.#isParent;
     }
 
     get properties() {
@@ -83,8 +83,8 @@ export class VNode {
         this.#tag = tag
     }
 
-    set parent(value) {
-        this.#parent = value;
+    set isParent(value) {
+        this.#isParent = value;
     }
 
     set children(childs){

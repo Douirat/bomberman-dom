@@ -6,6 +6,7 @@ import {TransactionType} from "./framework/checkers/TransactionType.js"
 const framework = new FrameworkBuilder()
     .route("/", Subscription())
     .route("/chat", Chat())
+    .route("/game", game())
     .build()
 framework.init()
 
@@ -70,5 +71,20 @@ function Chat() {
     // setTimeout(() => {
     return ChatRoom
     // }, 100)
+}
+
+// Game component;
+function game(){
+    const game = Framework.virtualize(
+        "div",
+        false,
+        {"id": "game"},
+        {},
+        [
+            Framework.virtualize("p", false, {}, {}, [], "Game logic goes here.")
+        ],
+        ""
+    )
+    return game;
 }
 

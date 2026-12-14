@@ -38,6 +38,7 @@ export class Game {
         let message = new Message("chat", "Game has already started", "system")
 
         this.broadcast(message.toString())
+        
 
         this.#server.beep();
 
