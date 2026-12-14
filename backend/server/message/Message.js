@@ -55,12 +55,9 @@ export class Message {
             type: this.#type,
             time: this.#time,
             username: this.#username,
-            content: this.content
+            content: this.#content
         }
-
-        JSON.stringify(obj)
-        console.log("stringified message %s\n", JSON.stringify(obj));
-        return obj;
+        return JSON.stringify(obj);
     }
 
 }

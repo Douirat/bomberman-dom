@@ -129,7 +129,7 @@ export class Game {
     // create a game broadcaster:
     broadcast(message) {
         for (const player of this.#players.values()) {
-            player.broadcast(message.toString())
+            player.broadcast(message)
         }
     }
 

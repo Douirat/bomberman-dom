@@ -62,7 +62,7 @@ export class Player {
     }
 
     broadcast(message){
-        this.socket.send();
+        this.socket.send(message.toString());
     }
 
     objectify(){
