@@ -111,4 +111,10 @@ export class Server {
         })
     }
 
+    // getters
+
+    get wss(){
+        return this.#wss;
+    }
+
 }

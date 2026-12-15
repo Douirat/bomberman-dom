@@ -4,10 +4,9 @@ export class Message {
     #time;
     #username;
     #content;
-
+    #now = new Date();
     constructor(type, content, username = "bomberman") {
-        const now = new Date();
-        const time = now.toLocaleTimeString("en-GB");
+        const time = this.#now.toLocaleTimeString("en-GB");
 
         this.#type = type;
         this.#time = time;
@@ -38,7 +37,8 @@ export class Message {
         this.#type = type;
     }
 
-    set time(time){
+    setTime(){
+        const time = this.#now.toLocaleTimeString("en-GB");
         this.#time = time;
     }
 

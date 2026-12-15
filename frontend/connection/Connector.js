@@ -66,10 +66,28 @@ export class Connector {
                         this.#framework.bridge("remove_child", par, { child: child, newChild: {} })
                     }
                     break;
-                    case "game":
-                        console.log("game data: ", data);
-                        
-                        this.#framework.navigate('/game');
+                case "start":
+
+                    this.#framework.navigate('/game');
+
+                case "game":
+
+                    const gameParentNode = this.#framework.CurrentVNode;
+                    let game = data;
+                    // loop throght the filed and create.
+                    let field = data.game.field;
+                    console.log("[][]][][][]");
+                    
+                    for (let i = 0; i < field.length; i++) {
+                        for (let j = 0; j < field.length; j++) {
+                            console.log(field[i][j]);
+                        }
+                    }
+
+                    console.log("[][]][][][]");
+
+                    console.log("game data: ", game);
+
                 default:
                     console.log("socket'smessage not recognized.");
 

@@ -32,17 +32,21 @@ export class Game {
 
     startGame() {
         // console.log("game has already started");
-
-        let message = new Message("chat", "Game has already started", "system")
-
-        this.broadcast(message);
+        // let message = new Message("chat", "Game has already started", "system")
+        // this.broadcast(message);
 
 
         let game = this.objectify();
 
-        message = new Message("game", game, "bomberman");
+        let message = new Message("game", game, "system");
 
         this.broadcast(message);
+
+        this.#server.wss.on("connection", (ws) => {
+
+            // handle the game logic within here.
+
+        })
 
         this.#server.beep();
 
@@ -63,7 +67,9 @@ export class Game {
                 clearInterval(timer);
                 this.#timeOut = 0;
                 this.#isFull = true;
-                // console.log("Timer stopped time to start the game.");
+                message.type = "start"
+                message.setTime()
+                message.content = "load the game component."
                 this.startGame()
             }
 
