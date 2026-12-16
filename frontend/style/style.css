@@ -18,46 +18,31 @@ body {
     justify-content: center;
     align-items: center;
 }
-
 #game_board {
     width: 100vmin;
     height: 100vmin;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-#battlefield {
+#battlefied {
     display: grid;
-    grid-template-columns: repeat(13, 1fr);
-    grid-template-rows: repeat(13, 1fr);
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    grid-template-rows: repeat(13, minmax(0, 1fr));
     gap: 2px;
 
-    width: 520px;
-    height: 520px;
+    width: min(80vmin, 520px);
+    aspect-ratio: 1 / 1;
 }
 
-.path {
-    background-color: #333;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
 
-.fragile {
-    background-color: #6b6969;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
+.path,
+.fragile,
 .solid {
-    background-color: #232222;
+    min-width: 0;
+    min-height: 0;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
 }

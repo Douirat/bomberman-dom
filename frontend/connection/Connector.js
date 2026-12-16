@@ -69,41 +69,61 @@ export class Connector {
                 case "start":
 
                     this.#framework.navigate('/game');
+                    break;
 
                 case "game":
 
-                    const padre = this.#framework.CurrentVNode;
-
-                    const gameParentNode = Framework.virtualize("div", false, {"id": "battlefied"}, []);
-
-                     this.#framework.bridge("append_child", padre, { child: gameParentNode})
-                    
                     // loop throght the filed and create.
-                    
                     let field = data.content.field;
+                    console.log(data);
+
+                    console.log(field);
+
+
+                    const current = this.#framework.CurrentVNode;
+
+                    console.log("CURRENT VNODE:", current);
+                    console.log("CURRENT VNODE ID:", current.properties?.id);
+                    console.log("DIRECT CHILDREN:", current.children);
+
+                    console.log(
+                        "DIRECT CHILD IDs:",
+                        current.children.map(child => child.properties?.id)
+                    );
+
+                    const battlefield = Framework.virtualize("div", false, { "id": "battlefied" }, []);
+
+
+
+                    // loop throght the filed and create.
+
+
                     for (let i = 0; i < field.length; i++) {
                         for (let j = 0; j < field.length; j++) {
 
                             let cross = field[i][j]
 
                             if (cross == 0) {
-                                this.#framework.bridge("append_child", gameParentNode, { child: Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()) })
+                                battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()))
 
                             }
 
                             if (cross == 1) {
-                                this.#framework.bridge("append_child", gameParentNode, { child: Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()) })
+                                battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()))
                             }
 
                             if (cross == 2) {
-                                this.#framework.bridge("append_child", gameParentNode, { child: Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()) })
+                                battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()))
                             }
 
                         }
                     }
+                    this.#framework.bridge("append_child", current, { child: battlefield })
 
-                    console.log("checking the whole object and its content: ", padre);
-                    
+                    console.log("checking the whole object and its content: ", current);
+
+
+
 
                 default:
                     console.log("socket'smessage not recognized.");
