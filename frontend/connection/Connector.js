@@ -72,21 +72,38 @@ export class Connector {
 
                 case "game":
 
-                    const gameParentNode = this.#framework.CurrentVNode;
-                    let game = data;
-                    // loop throght the filed and create.
-                    let field = data.game.field;
-                    console.log("[][]][][][]");
+                    const padre = this.#framework.CurrentVNode;
+
+                    const gameParentNode = Framework.virtualize("div", false, {"id": "battlefied"}, []);
+
+                     this.#framework.bridge("append_child", padre, { child: gameParentNode})
                     
+                    // loop throght the filed and create.
+                    
+                    let field = data.content.field;
                     for (let i = 0; i < field.length; i++) {
                         for (let j = 0; j < field.length; j++) {
-                            console.log(field[i][j]);
+
+                            let cross = field[i][j]
+
+                            if (cross == 0) {
+                                this.#framework.bridge("append_child", gameParentNode, { child: Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()) })
+
+                            }
+
+                            if (cross == 1) {
+                                this.#framework.bridge("append_child", gameParentNode, { child: Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()) })
+                            }
+
+                            if (cross == 2) {
+                                this.#framework.bridge("append_child", gameParentNode, { child: Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()) })
+                            }
+
                         }
                     }
 
-                    console.log("[][]][][][]");
-
-                    console.log("game data: ", game);
+                    console.log("checking the whole object and its content: ", padre);
+                    
 
                 default:
                     console.log("socket'smessage not recognized.");

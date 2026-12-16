@@ -67,9 +67,10 @@ export class Game {
                 clearInterval(timer);
                 this.#timeOut = 0;
                 this.#isFull = true;
-                message.type = "start"
-                message.setTime()
-                message.content = "load the game component."
+                message.type = "start";
+                message.setTime();
+                message.content = "load the game component.";
+                this.broadcast(message);
                 this.startGame()
             }
 

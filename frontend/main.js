@@ -47,7 +47,7 @@ function Chat() {
         {},
         [
             Framework.virtualize("h1", false, {}, {}, [], "Chat Room"),
-            Framework.virtualize("div", false,{"id": "timer"}, {}, [], ""),
+            Framework.virtualize("div", false, { "id": "timer" }, {}, [], ""),
             Framework.virtualize("div", false, { "id": "chat-messages" }, {}, [], ""),
             Framework.virtualize("form", false, { "id": "chat-form" }, {
                 "submit": (e) => {
@@ -74,14 +74,13 @@ function Chat() {
 }
 
 // Game component;
-function game(){
+function game() {
     const game = Framework.virtualize(
         "div",
         false,
-        {"id": "game"},
+        { "id": "game_board" },
         {},
         [
-            Framework.virtualize("p", false, {}, {}, [], "Game logic goes here.")
         ],
         ""
     )
