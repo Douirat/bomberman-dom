@@ -1,3 +1,10 @@
+:root {
+  --bg: #000000;
+  --panel: #111111;
+  --green: #00ff00;
+  --placeholder: #888888;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -5,8 +12,8 @@
 }
 
 body {
-    background-color: #1e1e1e;
-    color: white;
+    background-color: var(--bg);
+    color: var(--green);
     font-family: Arial, sans-serif;
 }
 
@@ -18,6 +25,7 @@ body {
     justify-content: center;
     align-items: center;
 }
+
 #game_board {
     width: 100vmin;
     height: 100vmin;
@@ -34,15 +42,22 @@ body {
 
     width: min(80vmin, 520px);
     aspect-ratio: 1 / 1;
+    background-color: var(--panel);
+    border: 1px solid var(--green);
 }
-
 
 .path,
 .fragile,
-.solid {
+.solid,
+.player {
     min-width: 0;
     min-height: 0;
     display: flex;
     justify-content: center;
     align-items: center;
 }
+
+.path    { background-color: var(--panel); }
+.solid   { background-color: var(--green); }
+.fragile { background-color: var(--placeholder); }
+.player  { background-color: var(--bg); border: 2px solid var(--green); }

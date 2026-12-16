@@ -4,6 +4,15 @@ export class Connector {
     #path;
     #socket;
     #framework;
+    // players will have visual representation from a to c;
+    #characters = new Map(
+        [
+            [0, "a"],
+            [1, "b"],
+            [2, 'c'],
+            [3, "d"]
+        ]
+    );
 
     constructor(framework, path) {
         this.#framework = framework
@@ -75,47 +84,49 @@ export class Connector {
 
                     // loop throght the filed and create.
                     let field = data.content.field;
+                    let players = data.content.players;
                     console.log(data);
 
                     console.log(field);
+                    console.log(players);
 
 
                     const current = this.#framework.CurrentVNode;
 
-                    console.log("CURRENT VNODE:", current);
-                    console.log("CURRENT VNODE ID:", current.properties?.id);
-                    console.log("DIRECT CHILDREN:", current.children);
 
-                    console.log(
-                        "DIRECT CHILD IDs:",
-                        current.children.map(child => child.properties?.id)
-                    );
 
                     const battlefield = Framework.virtualize("div", false, { "id": "battlefied" }, []);
 
 
 
-                    // loop throght the filed and create.
+                    // loop throght the filed and create players.
 
+                    for (let i = 0; i < players.length; i++) {
+                        console.log(`payer ${i}`, players[i]);
+                        let position = players[i].position;
+                        console.log("position --> ", position);
+                        field[position[0]][position[1]] = this.#characters.get(i)
+                    }
 
                     for (let i = 0; i < field.length; i++) {
                         for (let j = 0; j < field.length; j++) {
 
                             let cross = field[i][j]
 
-                            if (cross == 0) {
-                                battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()))
+                            switch (cross) {
+                                case 0:
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()))
+                                    break;
+                                case 1:
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()))
 
+                                    break;
+                                case 2:
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()))
+                                    break;
+                                default:
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "player" }, {}, [], cross.toString()))
                             }
-
-                            if (cross == 1) {
-                                battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()))
-                            }
-
-                            if (cross == 2) {
-                                battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()))
-                            }
-
                         }
                     }
                     this.#framework.bridge("append_child", current, { child: battlefield })
