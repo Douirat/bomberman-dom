@@ -166,6 +166,37 @@ export class Connector {
         }
         this.sendMessage(message)
     }
+
+    GameEventHandler() {
+        document.addEventListener("keydown", (event) => {
+            switch (event.key) {
+                case "ArrowUp":
+                    console.log("Move up");
+                    this.sendMessage({ type: "move-up", content: "" });
+                    break;
+
+                case "ArrowDown":
+                    console.log("Move down");
+                    this.sendMessage({ type: "move-down", content: "" });
+                    break;
+
+                case "ArrowLeft":
+                    console.log("Move left");
+                    this.sendMessage({ type: "move-left", content: "" });
+                    break;
+
+                case "ArrowRight":
+                    console.log("Move right");
+                    this.sendMessage({ type: "move-right", content: "" });
+                    break;
+
+                case " ":
+                    console.log("Place bomb");
+                    this.sendMessage({ type: "drop-bomb", content: "" });
+                    break;
+            }
+        });
+    }
 }
 
 

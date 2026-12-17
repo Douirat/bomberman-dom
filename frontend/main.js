@@ -61,6 +61,8 @@ function Chat() {
                     const input = e.currentTarget.elements.namedItem("message");
 
                     connector.sendMessage({ type: "message", content: input?.value ? input.value.trim() : "empty" });
+
+                    input.value = "";
                 }
             }, [
                 Framework.virtualize("input", false, { "type": "text", "placeholder": "Type your message", "name": "message", "required": true }),
