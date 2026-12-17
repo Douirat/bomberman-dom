@@ -44,6 +44,35 @@ export class Game {
 
         this.#server.wss.on("connection", (ws) => {
 
+              ws.on("message", (message) => {
+                let data = JSON.parse(message);
+                let user = this.#players.get(ws)
+                switch (data.type) {
+                    case "move-up":
+                    
+                    console.log(`${user.username}" --> wants to move up"`);
+                    
+                    break;
+                    case "move-down":
+                     console.log(`${user.username}" --> wants to move down"`);
+
+                    break;
+                    case "move-left":
+                     console.log(`${user.username}" --> wants to move left"`);
+
+                    break;
+                    case "move-right":
+                     console.log(`${user.username}" --> wants to move right"`);
+                    break;
+                    case "drop-bomb":
+                     console.log(`${user.username}" --> wants to drop a bomb in his postion"`);
+
+                    break;
+                    default:
+                        console.log("unknown message type!")
+                }
+              })
+
             // handle the game logic within here.
 
         })
@@ -118,7 +147,7 @@ export class Game {
         
 
 
-        this.#players.set(player.name, player);
+        this.#players.set(player.socket, player);
         this.#size++;
         console.log('the size of the game is: ', this.#size);
         
