@@ -4,6 +4,8 @@ import { Message } from "./message/Message.js";
 import { exec } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { GameObserver } from "./observer/GameObserver.js";
+import { measureMemory } from "node:vm";
 
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -13,10 +15,14 @@ export class Server {
     #wss;
     #chatUsers = new Map();
     #currentGame;
-    #games = []
+    #observer;
+    // create a map that points each player to its game:
+    #gamesIndex = new Map();
+    #games = [];
 
     constructor(port = 8080) {
         this.#wss = new WebSocketServer({ port });
+        this.#observer = new GameObserver();
     }
 
     start() {
@@ -55,6 +61,25 @@ export class Server {
                         this.broadcast(chatMessage.toString())
                         break;
 
+                    case "move-up":
+                    case "move-down":
+                    case "move-left":
+                    case "move-right":
+                    case "drop-bomb": {
+                        console.log("happened --> ", data);
+
+                        for(let index of this.#gamesIndex.values()){
+                            console.log("game --> ", index);
+                        }
+                        
+                        
+                        let id = this.#gamesIndex.get(ws);
+                        console.log("the chosen game is --> ", id);
+                        let input = {ws: ws, type: data.type}
+                        
+                        this.#observer.notify(id, input)
+                    }
+                        break;
                     default:
                         console.log("Unknown message type")
                 }
@@ -82,21 +107,23 @@ export class Server {
 
         if (!this.#currentGame) {
             this.#currentGame = new Game(this);
+            this.#observer.subscribe(this.#currentGame)
         }
-
+        
         
         if (this.#currentGame.isFull) {
-
+            
             const completedLobby = this.#currentGame;
-
+            
             this.#games.push(completedLobby);
-
+            
             this.#currentGame = new Game(this);
+            this.#observer.subscribe(this.#currentGame)
         }
-
+        
+        // add a user to game and chat group and map it to its own game to ease the play process.
         this.#currentGame.addPlayer(user);
-
-
+        this.#gamesIndex.set(user.ws, this.#currentGame.id)
         this.#chatUsers.set(user.ws, user);
 
 
@@ -113,7 +140,7 @@ export class Server {
 
     // getters
 
-    get wss(){
+    get wss() {
         return this.#wss;
     }
 

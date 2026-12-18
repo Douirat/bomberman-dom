@@ -115,21 +115,22 @@ export class Connector {
 
                             switch (cross) {
                                 case 0:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()))
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()));
                                     break;
                                 case 1:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()))
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()));
 
                                     break;
                                 case 2:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()))
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()));
                                     break;
                                 default:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "player" }, {}, [], cross.toString()))
+                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "player" }, {}, [], cross.toString()));
                             }
                         }
                     }
-                    this.#framework.bridge("append_child", current, { child: battlefield })
+                    this.#framework.bridge("append_child", current, { child: battlefield });
+                    this.GameEventHandler();
 
                     console.log("checking the whole object and its content: ", current);
 

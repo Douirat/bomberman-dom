@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Player } from "./player/Player.js"
 import { Message } from "../server/message/Message.js";
 
@@ -12,6 +13,7 @@ export class Game {
     #marker = 0;
 
 
+
     // the initial position for players.
     #positions =
         {
@@ -22,6 +24,7 @@ export class Game {
         }
 
     constructor(server) {
+        this.#id = randomUUID();
         this.#server = server;
         this.#timeOut = 0;
         this.#size = 0;
@@ -41,41 +44,6 @@ export class Game {
         let message = new Message("game", game, "system");
 
         this.broadcast(message);
-
-        this.#server.wss.on("connection", (ws) => {
-
-              ws.on("message", (message) => {
-                let data = JSON.parse(message);
-                let user = this.#players.get(ws)
-                switch (data.type) {
-                    case "move-up":
-                    
-                    console.log(`${user.username}" --> wants to move up"`);
-                    
-                    break;
-                    case "move-down":
-                     console.log(`${user.username}" --> wants to move down"`);
-
-                    break;
-                    case "move-left":
-                     console.log(`${user.username}" --> wants to move left"`);
-
-                    break;
-                    case "move-right":
-                     console.log(`${user.username}" --> wants to move right"`);
-                    break;
-                    case "drop-bomb":
-                     console.log(`${user.username}" --> wants to drop a bomb in his postion"`);
-
-                    break;
-                    default:
-                        console.log("unknown message type!")
-                }
-              })
-
-            // handle the game logic within here.
-
-        })
 
         this.#server.beep();
 
@@ -144,19 +112,19 @@ export class Game {
         );
 
         player.toString()
-        
+
 
 
         this.#players.set(player.socket, player);
         this.#size++;
         console.log('the size of the game is: ', this.#size);
-        
 
-        if (this.#size == 2) {
+
+        if (this.#size == 3) {
             this.startTimer();
         }
 
-        if(this.#players.size == 4){
+        if (this.#players.size == 4) {
             this.#isFull = true;
         }
     }
@@ -170,19 +138,27 @@ export class Game {
     }
 
     // getters
-    get isFull(){
+    get isFull() {
         return this.#isFull;
     }
 
+    get id() {
+        return this.#id;
+    }
+
+    getPlayer(ws){
+       return this.#players.get(ws);
+    }
+
     // game objectifier:
-    objectify(){
+    objectify() {
         let participants = [];
-        for (let participant of this.#players.values()){
+        for (let participant of this.#players.values()) {
             participants.push(participant.objectify())
         }
 
         this.createBattleField();
-        
+
 
         let obj = {
             players: participants,
