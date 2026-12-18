@@ -120,7 +120,7 @@ export class Game {
         console.log('the size of the game is: ', this.#size);
 
 
-        if (this.#size == 3) {
+        if (this.#size == 2) {
             this.startTimer();
         }
 
@@ -165,5 +165,19 @@ export class Game {
             field: this.#battleField,
         }
         return obj;
+    }
+
+    // display the game with all the players' names and their positions on the battlefield.
+    toString(){
+        let str = `Game ID: ${this.#id}\n`;
+        str += `Players:\n`;
+        for (let player of this.#players.values()) {
+            str += `- ${player.name} at position (${player.position[0]}, ${player.position[1]})\n`;
+        }
+        str += `Battlefield:\n`;
+        for (let i = 0; i < this.#battleField.length; i++) {
+            str += this.#battleField[i].join(' ') + '\n';
+        }
+        return str;
     }
 }

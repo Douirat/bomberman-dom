@@ -30,6 +30,9 @@ export class GameObserver {
 
         const game = this.#games.get(id);
 
+        console.log(game.toString());
+
+
         const player = game.getPlayer(metadata.ws);
 
         if (!player) {
@@ -37,27 +40,27 @@ export class GameObserver {
             return;
         }
 
-        console.log("PLAYER FOUND:", player.username);
+        console.log("PLAYER FOUND:", player.name);
         switch (metadata.type) {
 
             case "move-up":
 
-                console.log(`${player.username}" --> wants to move up"`);
+                console.log(`${player.name}" --> wants to move up"`);
 
                 break;
             case "move-down":
-                console.log(`${player.username}" --> wants to move down"`);
+                console.log(`${player.name}" --> wants to move down"`);
 
                 break;
             case "move-left":
-                console.log(`${player.username}" --> wants to move left"`);
+                console.log(`${player.name}" --> wants to move left"`);
 
                 break;
             case "move-right":
-                console.log(`${player.username}" --> wants to move right"`);
+                console.log(`${player.name}" --> wants to move right"`);
                 break;
             case "drop-bomb":
-                console.log(`${player.username}" --> wants to drop a bomb in his postion"`);
+                console.log(`${player.name}" --> wants to drop a bomb in his postion"`);
 
                 break;
             default:
