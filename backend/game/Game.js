@@ -17,10 +17,10 @@ export class Game {
     // the initial position for players.
     #positions =
         {
-            0: [0, 0],
-            1: [0, 12],
-            2: [12, 0],
-            3: [12, 12]
+            0: {x: 0, y: 0},
+            1: {x: 0, y: 12},
+            2: {x: 12, y: 0},
+            3: {x: 12, y: 12}
         }
 
     constructor(server) {
@@ -149,6 +149,26 @@ export class Game {
     getPlayer(ws){
        return this.#players.get(ws);
     }
+
+    moveLeft(ws){
+        let player = this.getPlayer(ws).moveLeft();
+        let position = player.position
+        if(position[0] )
+        log(`${player.name} --> moved left to position (${position[0]}, ${position[1]})`);
+    }
+
+    moveRight(ws){
+
+    }
+
+    moveUp(ws){
+        
+    }
+
+    moveDown(ws){
+
+    }
+
 
     // game objectifier:
     objectify() {

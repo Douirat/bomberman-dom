@@ -47,6 +47,8 @@ export class GameObserver {
 
                 console.log(`${player.name}" --> wants to move up"`);
 
+                game.
+
                 break;
             case "move-down":
                 console.log(`${player.name}" --> wants to move down"`);

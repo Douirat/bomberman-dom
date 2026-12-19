@@ -11,7 +11,7 @@ export class Player {
      * @param {the base 0 index position modolus 4 to map the position of the user within the battle field} position
      * @param {number} [lifes=3]  
     */
-    constructor(name, socket, position, lifes = 3) {
+    constructor(name, socket, position = {}, lifes = 3) {
         this.#name = name;
         this.#socket = socket;
         this.#position = position;
@@ -57,7 +57,7 @@ export class Player {
     }
 
     toString(){
-        let str = `the player is: ${this.#name}, his position vertically is [${this.#position[0]}] and horizontally is [${this.#position[1]}] and lifes --> {${this.#lifes}`
+        let str = `the player is: ${this.#name}, his position vertically is [${this.#position.x}] and horizontally is [${this.#position.y} and lifes --> {${this.#lifes}`
         console.log(str);
     }
 
