@@ -26,6 +26,10 @@ export class Connector {
             this.#framework.navigate("/")
         }
 
+        let field = null;
+        let current = null;
+        
+
         this.#socket.onmessage = (e) => {
             const data = JSON.parse(e.data)
             // console.log("----->> ", data);
@@ -83,30 +87,13 @@ export class Connector {
                 case "game":
 
                     // loop throght the filed and create.
-                    let field = data.content.field;
-                    let players = data.content.players;
-                    console.log(data);
-
-                    console.log(field);
-                    console.log(players);
-
-
-                    const current = this.#framework.CurrentVNode;
+                    field = this.updateField(data.content)
+                    current = this.#framework.CurrentVNode;
 
 
 
                     const battlefield = Framework.virtualize("div", false, { "id": "battlefied" }, []);
-
-
-
-                    // loop throght the filed and create players.
-
-                    for (let i = 0; i < players.length; i++) {
-                        console.log(`payer ${i}`, players[i]);
-                        let position = players[i].position;
-                        console.log("position --> ", position);
-                        field[position.x][position.y] = this.#characters.get(i)
-                    }
+                    
 
                     for (let i = 0; i < field.length; i++) {
                         for (let j = 0; j < field.length; j++) {
@@ -129,16 +116,39 @@ export class Connector {
                             }
                         }
                     }
+
                     this.#framework.bridge("append_child", current, { child: battlefield });
                     this.GameEventHandler();
 
-                    console.log("checking the whole object and its content: ", current);
-
                     break
-                    case "move":
+                case "move":
 
+                    // loop throght the filed and create.
                     console.log("  data movement ^-^ !!!", data);
+
+
+                    field = this.updateField(data.content)
+               
+
+                    console.log("the field after putting the the change to it");
+                    let str = ""
+                    for (let i = 0; i < field.length; i++) {
+                        for (let j = 0; j < field.length; j++) {
+                            if (j == 0) {
+                                str += "["
+                            }
+                            str += field[i][j];
+                            if (j == 12) {
+                                str += "]\n"
+                            }
+                        }
+                    }
+                    console.log(str);
+
+
                     
+
+
 
                     break;
                 default:
@@ -201,6 +211,27 @@ export class Connector {
                     break;
             }
         });
+    }
+
+    updateField(content) {
+        let field = content.field;
+        let players = content.players;
+
+        // loop throght the filed and create players.
+
+        for (let i = 0; i < players.length; i++) {
+            console.log(`payer ${i}`, players[i]);
+            let position = players[i].position;
+            console.log("position --> ", position);
+            field[position.x][position.y] = this.#characters.get(i)
+        }
+        return field;
+    }
+
+    // apply the change the game goes through,
+    applyChange(field){
+        let current = this.#framework.CurrentVNode;
+
     }
 }
 
