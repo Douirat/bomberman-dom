@@ -151,6 +151,6 @@ button:focus-visible {
 }
 
 .path    { background-color: var(--panel); }
-.solid   { background-color: var(--green); }
+.solid   { background-color: var(--green); color: #000000;}
 .fragile { background-color: var(--placeholder); }
 .player  { background-color: var(--bg); border: 2px solid var(--green); }

@@ -37,19 +37,19 @@ export class Player {
     }
 
     moveRight(){
-        this.#position[1]++;
+        this.#position.y++;
     }
 
     moveLeft(){
-        this.#position[1]--;
+        this.#position.y--;
     }
 
     moveUp() {
-        this.#position[0]--;
+        this.#position.x--;
     }
 
     moveDown(){
-        this.position[0]++;
+        this.#position.x++;
     }
 
     getHurt(){

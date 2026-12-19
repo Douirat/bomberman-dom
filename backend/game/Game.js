@@ -17,10 +17,10 @@ export class Game {
     // the initial position for players.
     #positions =
         {
-            0: {x: 0, y: 0},
-            1: {x: 0, y: 12},
-            2: {x: 12, y: 0},
-            3: {x: 12, y: 12}
+            0: { x: 0, y: 0 },
+            1: { x: 0, y: 12 },
+            2: { x: 12, y: 0 },
+            3: { x: 12, y: 12 }
         }
 
     constructor(server) {
@@ -146,26 +146,39 @@ export class Game {
         return this.#id;
     }
 
-    getPlayer(ws){
-       return this.#players.get(ws);
+    getPlayer(ws) {
+        return this.#players.get(ws);
     }
 
-    moveLeft(ws){
-        let player = this.getPlayer(ws).moveLeft();
+    moveLeft(ws) {
+        console.log("called >++++++>>>");
+
+        let player = this.getPlayer(ws);
         let position = player.position
-        if(position[0] )
-        log(`${player.name} --> moved left to position (${position[0]}, ${position[1]})`);
-    }
-
-    moveRight(ws){
-
-    }
-
-    moveUp(ws){
+        console.log(`${player.name} is at --->`, position);
         
+        if (position.y > 0  ) {
+            player.moveLeft();
+            console.log(`${player.name} --> moved left to position (${position.x}, ${position.y})`);
+            let obj = this.objectify()
+            let message = new Message("move", obj, "system")
+            this.broadcast(message.toString());
+        }
     }
 
-    moveDown(ws){
+    moveRight(ws) {
+
+    }
+
+    moveUp(ws) {
+
+    }
+
+    moveDown(ws) {
+
+    }
+
+    dropBomb(ws) {
 
     }
 
@@ -188,11 +201,11 @@ export class Game {
     }
 
     // display the game with all the players' names and their positions on the battlefield.
-    toString(){
+    toString() {
         let str = `Game ID: ${this.#id}\n`;
         str += `Players:\n`;
         for (let player of this.#players.values()) {
-            str += `- ${player.name} at position (${player.position[0]}, ${player.position[1]})\n`;
+            str += `- ${player.name} at position (${player.position.x}, ${player.position.y})\n`;
         }
         str += `Battlefield:\n`;
         for (let i = 0; i < this.#battleField.length; i++) {

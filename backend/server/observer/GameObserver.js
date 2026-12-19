@@ -47,23 +47,24 @@ export class GameObserver {
 
                 console.log(`${player.name}" --> wants to move up"`);
 
-                game.
+                game.moveUp(metadata.ws);
 
                 break;
             case "move-down":
                 console.log(`${player.name}" --> wants to move down"`);
-
+                game.moveDown(metadata.ws);
                 break;
             case "move-left":
                 console.log(`${player.name}" --> wants to move left"`);
-
+                game.moveLeft(metadata.ws);
                 break;
             case "move-right":
                 console.log(`${player.name}" --> wants to move right"`);
+                game.moveRight(metadata.ws);
                 break;
             case "drop-bomb":
                 console.log(`${player.name}" --> wants to drop a bomb in his postion"`);
-
+                game.dropBomb(metadata.ws);
                 break;
             default:
                 console.log("unknown message type!")

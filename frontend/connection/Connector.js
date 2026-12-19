@@ -105,7 +105,7 @@ export class Connector {
                         console.log(`payer ${i}`, players[i]);
                         let position = players[i].position;
                         console.log("position --> ", position);
-                        field[position[0]][position[1]] = this.#characters.get(i)
+                        field[position.x][position.y] = this.#characters.get(i)
                     }
 
                     for (let i = 0; i < field.length; i++) {
@@ -134,9 +134,13 @@ export class Connector {
 
                     console.log("checking the whole object and its content: ", current);
 
+                    break
+                    case "move":
 
+                    console.log("  data movement ^-^ !!!", data);
+                    
 
-
+                    break;
                 default:
                     console.log("socket'smessage not recognized.");
 
