@@ -237,32 +237,49 @@ export class Connector {
         let children = parent.children;
         console.log("the children that will have to suffer the change", children)
         let index = 0;
-        let child = children[index]
-        console.log("the child that will suffr the change", child);
+      
         console.log(
             "the field is compatible to the vnode",
             field[0][0]
         );
         
-
+        
         for (let i = 0; i < field.length; i++) {
             for (let j = 0; j < field.length; j++) {
                 let cross = field[i][j]
+                
+                let child = children[index]
+                console.log(child);
+                
 
                 switch (cross) {
                     case 0:
-
+                    if(child.properties.class != "path"){
+                        
+                    }
                         break;
                     case 1:
-
+                          if(child.properties.class != "fragile"){
+                        
+                    }
 
                         break;
                     case 2:
-
+                    if(child.properties.class != "solid"){
+                        
+                    }
                         break;
+
                     default:
+                    if(child.properties.class != "player"){
+                        
+                    }
+                    if(child.text != cross.toString()){
+                        
+                    }
 
                 }
+                index++;
             }
         }
 
