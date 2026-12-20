@@ -145,8 +145,8 @@ export class Connector {
                     }
                     console.log(str);
 
+                    this.applyChange(field)
 
-                    
 
 
 
@@ -231,9 +231,7 @@ export class Connector {
     // apply the change the game goes through,
     applyChange(field){
         let current = this.#framework.CurrentVNode;
-
+        console.log("The field: ", field)
+        console.log("The current vnode: ", current)
     }
 }
-
-
-
