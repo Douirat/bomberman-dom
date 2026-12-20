@@ -27,8 +27,6 @@ export class Connector {
         }
 
         let field = null;
-        let current = null;
-        
 
         this.#socket.onmessage = (e) => {
             const data = JSON.parse(e.data)
@@ -50,7 +48,7 @@ export class Connector {
                     * content: this.content
                     * })
                      */
-                    console.log("--->Received chat message at: ", data)
+                    // console.log("--->Received chat message at: ", data)
 
                     const parent = this.#framework.CurrentVNode.children.find(child => child.tag === "div" && child.properties.id === "chat-messages");
 
@@ -87,50 +85,19 @@ export class Connector {
                 case "game":
 
                     // loop throght the filed and create.
-                    field = this.updateField(data.content)
-                    current = this.#framework.CurrentVNode;
-
-
-
-                    const battlefield = Framework.virtualize("div", false, { "id": "battlefied" }, []);
-                    
-
-                    for (let i = 0; i < field.length; i++) {
-                        for (let j = 0; j < field.length; j++) {
-
-                            let cross = field[i][j]
-
-                            switch (cross) {
-                                case 0:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()));
-                                    break;
-                                case 1:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()));
-
-                                    break;
-                                case 2:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()));
-                                    break;
-                                default:
-                                    battlefield.appendChild(Framework.virtualize("div", false, { "class": "player" }, {}, [], cross.toString()));
-                            }
-                        }
-                    }
-
-                    this.#framework.bridge("append_child", current, { child: battlefield });
-                    this.GameEventHandler();
-
+                    field = this.updateField(data.content);
+                    this.populate(field);
                     break
                 case "move":
 
                     // loop throght the filed and create.
-                    console.log("  data movement ^-^ !!!", data);
+                    // console.log("  data movement ^-^ !!!", data);
 
 
                     field = this.updateField(data.content)
-               
 
-                    console.log("the field after putting the the change to it");
+
+                    // console.log("the field after putting the the change to it");
                     let str = ""
                     for (let i = 0; i < field.length; i++) {
                         for (let j = 0; j < field.length; j++) {
@@ -220,18 +187,85 @@ export class Connector {
         // loop throght the filed and create players.
 
         for (let i = 0; i < players.length; i++) {
-            console.log(`payer ${i}`, players[i]);
+            // console.log(`payer ${i}`, players[i]);
             let position = players[i].position;
-            console.log("position --> ", position);
+            // console.log("position --> ", position);
             field[position.x][position.y] = this.#characters.get(i)
         }
         return field;
     }
 
+    // populate the game for the start:
+    populate(field) {
+        let current = this.#framework.CurrentVNode;
+        const battlefield = Framework.virtualize("div", false, { "id": "battlefied" }, []);
+
+        for (let i = 0; i < field.length; i++) {
+            for (let j = 0; j < field.length; j++) {
+
+                let cross = field[i][j]
+
+                switch (cross) {
+                    case 0:
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()));
+                        break;
+                    case 1:
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()));
+
+                        break;
+                    case 2:
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()));
+                        break;
+                    default:
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "player" }, {}, [], cross.toString()));
+                }
+            }
+        }
+
+        this.#framework.bridge("append_child", current, { child: battlefield });
+        this.GameEventHandler();
+    }
+
     // apply the change the game goes through,
-    applyChange(field){
+    applyChange(field) {
         let current = this.#framework.CurrentVNode;
         console.log("The field: ", field)
         console.log("The current vnode: ", current)
+        let parent = current.children[0];
+        console.log("the parent to pass to the be bridged: ", parent);
+
+        let children = parent.children;
+        console.log("the children that will have to suffer the change", children)
+        let index = 0;
+        let child = children[index]
+        console.log("the child that will suffr the change", child);
+        console.log(
+            "the field is compatible to the vnode",
+            field[0][0]
+        );
+        
+
+        for (let i = 0; i < field.length; i++) {
+            for (let j = 0; j < field.length; j++) {
+                let cross = field[i][j]
+
+                switch (cross) {
+                    case 0:
+
+                        break;
+                    case 1:
+
+
+                        break;
+                    case 2:
+
+                        break;
+                    default:
+
+                }
+            }
+        }
+
+
     }
 }
