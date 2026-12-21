@@ -207,17 +207,17 @@ export class Connector {
 
                 switch (cross) {
                     case 0:
-                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "path" }, {}, [], cross.toString()));
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "path", "id": `${i}-${j}` }, {}, [], cross.toString()));
                         break;
                     case 1:
-                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile" }, {}, [], cross.toString()));
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "fragile", "id": `${i}-${j}` }, {}, [], cross.toString()));
 
                         break;
                     case 2:
-                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid" }, {}, [], cross.toString()));
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "solid", "id": `${i}-${j}` }, {}, [], cross.toString()));
                         break;
                     default:
-                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "player" }, {}, [], cross.toString()));
+                        battlefield.appendChild(Framework.virtualize("div", false, { "class": "player", "id": `${i}-${j}` }, {}, [], cross.toString()));
                 }
             }
         }
@@ -237,53 +237,59 @@ export class Connector {
         let children = parent.children;
         console.log("the children that will have to suffer the change", children)
         let index = 0;
-      
+
         console.log(
             "the field is compatible to the vnode",
             field[0][0]
         );
-        
-        
+
+
         for (let i = 0; i < field.length; i++) {
             for (let j = 0; j < field.length; j++) {
+
                 let cross = field[i][j]
+
+                let child = children.find(child => child.properties.id == `${i}-${j}`)
+                console.log("the child --->", child);
+                console.log(`the cross is ${cross} and the i-j is ${i}-${j}`);
                 
-                let child = children[index]
-                console.log(child);
-                
 
-                switch (cross) {
-                    case 0:
-                    if(child.properties.class != "path"){
-                        console.log("path", child);
-                        this.#framework.bridge("update_property", parent, {child: child, newProperty: "path"})
-                    }
-                        break;
-                    case 1:
-                          if(child.properties.class != "fragile"){
-                         console.log("fragile", child);
-                    }
 
-                        break;
-                    case 2:
-                    if(child.properties.class != "solid"){
-                         console.log("solid", child);
-                    }
-                        break;
+                // switch (cross) {
+                //     case 0:
+                //         if (child.properties.class != "path") {
+                //             console.log("the class ->>> ", child);
+                            
+                //             this.#framework.bridge("update_property", parent, { child: child, newProperty: "path" })
+                //         }
+                //         break;
+                //     case 1:
+                //         if (child.properties.class != "fragile") {
+                //             console.log("fragile", child);
+                //         }
 
-                    default:
-                    if(child.properties.class != "player"){
-                         console.log("player", child);
-                    }
-                    if(child.text != cross.toString()){
-                        console.log("the result is ", "false");
-                        
-                    }else{
- console.log("the result is ", "true");
-                    }
+                //         break;
+                //     case 2:
+                //         if (child.properties.class != "solid") {
+                //             console.log("solid", child);
+                //         }
+                //         break;
 
-                }
+                //     default:
+                //         if (child.properties.class != "player") {
+                //             console.log("player", child);
+                //         }
+                //         if (child.text != cross.toString()) {
+                //             console.log("the result is ", "false");
+
+                //         } else {
+                //             console.log("the result is ", "true");
+                //         }
+
+                // }
+
                 index++;
+
             }
         }
 

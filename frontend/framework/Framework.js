@@ -346,7 +346,7 @@ export class Framework {
                 break;
 
             case TransactionType.UPDATE_PROPERTY:
-                console.log("called >>------------------->>");
+                console.log("called >>------------------->>\n [][][][]\n[][][][]\n[][][][]\n[][][][]");
                 
 
             // console.log("update property on payLoad", payload);
