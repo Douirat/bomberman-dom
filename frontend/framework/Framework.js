@@ -346,6 +346,25 @@ export class Framework {
                 break;
 
             case TransactionType.UPDATE_PROPERTY:
+                console.log("called >>------------------->>");
+                
+
+            // console.log("update property on payLoad", payload);
+            // payload.child.properties.class = payload.newProperty;
+            //                     const patches = this.diff(old, current);
+
+            //         console.log("patches --->", patches);
+
+
+            //         this.reconcile(
+            //             patches,
+            //             Framework.VNodeToHTML.get(current)
+            //         );
+
+            //         this.#originals.set(
+            //             this.#currentPath,
+            //             current.clone()
+            //         );
 
                 break;
 

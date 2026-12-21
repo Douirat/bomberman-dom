@@ -255,27 +255,31 @@ export class Connector {
                 switch (cross) {
                     case 0:
                     if(child.properties.class != "path"){
-                        
+                        console.log("path", child);
+                        this.#framework.bridge("update_property", parent, {child: child, newProperty: "path"})
                     }
                         break;
                     case 1:
                           if(child.properties.class != "fragile"){
-                        
+                         console.log("fragile", child);
                     }
 
                         break;
                     case 2:
                     if(child.properties.class != "solid"){
-                        
+                         console.log("solid", child);
                     }
                         break;
 
                     default:
                     if(child.properties.class != "player"){
-                        
+                         console.log("player", child);
                     }
                     if(child.text != cross.toString()){
+                        console.log("the result is ", "false");
                         
+                    }else{
+ console.log("the result is ", "true");
                     }
 
                 }
