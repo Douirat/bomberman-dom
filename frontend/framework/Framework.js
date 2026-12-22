@@ -293,7 +293,7 @@ export class Framework {
             case TransactionType.REPLACE_CHILD:
 
 
-                const index = parent.children.indexOf(payload.child);
+                 index = parent.children.indexOf(payload.child);
 
                 console.log("indext ", index);
 
@@ -349,22 +349,33 @@ export class Framework {
                 console.log("called >>------------------->>\n [][][][]\n[][][][]\n[][][][]\n[][][][]");
                 
 
-            // console.log("update property on payLoad", payload);
-            // payload.child.properties.class = payload.newProperty;
-            //                     const patches = this.diff(old, current);
+            console.log("parent node", parent);
+            let index = parent.children.indexOf(payload.child);
+            console.log("index of the child to update", index);
 
-            //         console.log("patches --->", patches);
+            if (index !== -1) {
+                parent.children[index].properties.class = payload.newProperty;
+            }
+
+            console.log("child after the mutation: 9+858", child);
+            console.log("is it included: ", parent);
+            
+            
+
+             current = this.#routes.get(this.#currentPath);
+             old = this.#originals.get(this.#currentPath);
+
+            console.log("CUIOLD", current);
+            console.log("CUIOLD", old);
+
+             patches = this.diff(old, current);
+
+            console.log("patches --->", patches);
+
+           
+            
 
 
-            //         this.reconcile(
-            //             patches,
-            //             Framework.VNodeToHTML.get(current)
-            //         );
-
-            //         this.#originals.set(
-            //             this.#currentPath,
-            //             current.clone()
-            //         );
 
                 break;
 

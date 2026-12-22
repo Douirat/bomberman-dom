@@ -236,12 +236,6 @@ export class Connector {
 
         let children = parent.children;
         console.log("the children that will have to suffer the change", children)
-        let index = 0;
-
-        console.log(
-            "the field is compatible to the vnode",
-            field[0][0]
-        );
 
 
         for (let i = 0; i < field.length; i++) {
@@ -255,40 +249,9 @@ export class Connector {
                 
 
 
-                // switch (cross) {
-                //     case 0:
-                //         if (child.properties.class != "path") {
-                //             console.log("the class ->>> ", child);
-                            
-                //             this.#framework.bridge("update_property", parent, { child: child, newProperty: "path" })
-                //         }
-                //         break;
-                //     case 1:
-                //         if (child.properties.class != "fragile") {
-                //             console.log("fragile", child);
-                //         }
-
-                //         break;
-                //     case 2:
-                //         if (child.properties.class != "solid") {
-                //             console.log("solid", child);
-                //         }
-                //         break;
-
-                //     default:
-                //         if (child.properties.class != "player") {
-                //             console.log("player", child);
-                //         }
-                //         if (child.text != cross.toString()) {
-                //             console.log("the result is ", "false");
-
-                //         } else {
-                //             console.log("the result is ", "true");
-                //         }
-
-                // }
-
-                index++;
+                if(cross == 0 && child.properties.class != "path") {
+                    this.#framework.bridge("update_property", parent, {child: child, newProperty: { "class": "path" } })
+                } 
 
             }
         }
