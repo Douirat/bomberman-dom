@@ -23,6 +23,8 @@ export class Game {
             3: { x: 12, y: 12 }
         }
 
+    #characters = ["a", "b", "c", "d"]
+    
     constructor(server) {
         this.#id = randomUUID();
         this.#server = server;
@@ -108,7 +110,8 @@ export class Game {
         let player = new Player(
             user.username,
             user.ws,
-            this.#positions[this.#marker++ % 4]
+            this.#positions[this.#marker++ % 4],
+            this.#characters[this.#marker++ % 4]
         );
 
         player.toString()

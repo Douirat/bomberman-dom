@@ -355,22 +355,22 @@ export class Framework {
 
             if (index !== -1) {
                 parent.children[index].properties.class = payload.newProperty;
+                
+                console.log("child after the mutation: 9+858", payload.child);
+                console.log("is it included: ", parent);
+                
+                
+                
+                const current = this.#routes.get(this.#currentPath);
+                const old = this.#originals.get(this.#currentPath);
+                
+                console.log("CUIOLD", current);
+                console.log("CUIOLD", old);
+                
+                const patches = this.diff(old, current);
+                
+                console.log("patches --->", patches);
             }
-
-            console.log("child after the mutation: 9+858", child);
-            console.log("is it included: ", parent);
-            
-            
-
-             current = this.#routes.get(this.#currentPath);
-             old = this.#originals.get(this.#currentPath);
-
-            console.log("CUIOLD", current);
-            console.log("CUIOLD", old);
-
-             patches = this.diff(old, current);
-
-            console.log("patches --->", patches);
 
            
             
