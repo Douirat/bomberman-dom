@@ -76,6 +76,7 @@ export class Connector {
                         child = par.children.find(child => child.tag == "div" && child.properties.id == "timer");
                         this.#framework.bridge("remove_child", par, { child: child, newChild: {} })
                     }
+
                     break;
                 case "start":
 
@@ -91,7 +92,7 @@ export class Connector {
                 case "move":
 
                     // loop throght the filed and create.
-                    // console.log("  data movement ^-^ !!!", data);
+                    console.log("  data movement ^-^ !!!", data);
 
 
                     field = this.updateField(data.content)
@@ -110,12 +111,11 @@ export class Connector {
                             }
                         }
                     }
-                    console.log(str);
+                    console.log("[][][][][]>>> ", str);
 
                     this.applyChange(field)
 
-
-
+            
 
                     break;
                 default:
@@ -228,34 +228,23 @@ export class Connector {
 
     // apply the change the game goes through,
     applyChange(field) {
-        let current = this.#framework.CurrentVNode;
-        console.log("The field: ", field)
-        console.log("The current vnode: ", current)
-        let parent = current.children[0];
-        console.log("the parent to pass to the be bridged: ", parent);
 
-        let children = parent.children;
-        console.log("the children that will have to suffer the change", children)
+    
+        let current = this.#framework.CurrentVNode.children[0].children;
+        
+        console.log("current ---->> \n", current);
+        console.log("{}{}{}{}{}{}>>>", field)
 
+        for(let i=0; i<field.length; i++){
+            for(let j=0; j<field[i].length; j++){
+                let cross = field[i][j];
+                let affected = current.find(node => node.properties.id == `${i}-${j}`)
 
-        for (let i = 0; i < field.length; i++) {
-            for (let j = 0; j < field.length; j++) {
-
-                let cross = field[i][j]
-
-                let child = children.find(child => child.properties.id == `${i}-${j}`)
-                console.log("the child --->", child);
-                console.log(`the cross is ${cross} and the i-j is ${i}-${j}`);
+                console.log("cross -----> \n", cross);
+                console.log("affected --> \n", affected);
                 
-
-
-                if(cross == 0 && child.properties.class != "path") {
-                    this.#framework.bridge("update_property", parent, {child: child, newProperty: { "class": "path" } })
-                } 
-
             }
         }
-
 
     }
 }

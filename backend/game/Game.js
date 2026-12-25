@@ -111,7 +111,7 @@ export class Game {
             user.username,
             user.ws,
             this.#positions[this.#marker++ % 4],
-            this.#characters[this.#marker++ % 4]
+            this.#characters[this.#marker % 4]
         );
 
         player.toString()
