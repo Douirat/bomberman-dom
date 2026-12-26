@@ -1,4 +1,5 @@
 import { Framework } from "../framework/Framework.js"
+import { VNode } from "../framework/virtualization/VNode.js";
 
 export class Connector {
     #path;
@@ -95,27 +96,9 @@ export class Connector {
                     console.log("  data movement ^-^ !!!", data);
 
 
-                    field = this.updateField(data.content)
+                    this.makeChange(data.content, this.#framework.CurrentVNode)
 
 
-                    // console.log("the field after putting the the change to it");
-                    let str = ""
-                    for (let i = 0; i < field.length; i++) {
-                        for (let j = 0; j < field.length; j++) {
-                            if (j == 0) {
-                                str += "["
-                            }
-                            str += field[i][j];
-                            if (j == 12) {
-                                str += "]\n"
-                            }
-                        }
-                    }
-                    console.log("[][][][][]>>> ", str);
-
-                    this.applyChange(field)
-
-            
 
                     break;
                 default:
@@ -180,6 +163,32 @@ export class Connector {
         });
     }
 
+    makeChange(content, currentVnode) {
+        let field = content.field;
+        let players = content.players;
+
+        console.log("the current players: ", players);
+        console.log("the field: ", field);
+
+        let changes = {}
+        for(let player of players){
+            let position = player.position;
+            let character = player.character;
+            // get the the current position of the player from the current vnode to 
+            // apply tow changes change the current position to 0 and move the hero:
+            let current = currentVnode.children[0].children.find(c => c.text == character);
+            let next =  currentVnode.children[0].children.find(c => c.properties.id == `${position.x}-${position.y}`);
+            
+            console.log("the child that suffers the change: ", current);
+          
+
+            changes[`${position.x}-${position.y}`] = {"text": player.character, "property": {class: "player"}};
+            changes[current.properties.id] = {"text": "0", "property": {class: "path"}};
+            console.log("the changes: ", changes);
+            
+        }
+    }
+
     updateField(content) {
         let field = content.field;
         let players = content.players;
@@ -229,20 +238,20 @@ export class Connector {
     // apply the change the game goes through,
     applyChange(field) {
 
-    
+
         let current = this.#framework.CurrentVNode.children[0].children;
-        
+
         console.log("current ---->> \n", current);
         console.log("{}{}{}{}{}{}>>>", field)
 
-        for(let i=0; i<field.length; i++){
-            for(let j=0; j<field[i].length; j++){
+        for (let i = 0; i < field.length; i++) {
+            for (let j = 0; j < field[i].length; j++) {
                 let cross = field[i][j];
                 let affected = current.find(node => node.properties.id == `${i}-${j}`)
 
                 console.log("cross -----> \n", cross);
                 console.log("affected --> \n", affected);
-                
+
             }
         }
 
