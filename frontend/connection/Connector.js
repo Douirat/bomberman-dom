@@ -96,10 +96,14 @@ export class Connector {
                     console.log("  data movement ^-^ !!!", data);
 
 
-                    this.makeChange(data.content, this.#framework.CurrentVNode)
+                    let changes = this.makeChange(data.content, this.#framework.CurrentVNode)
+                    
 
+                    for(let [key, value] of Object.entries(changes)){
+                        console.log(`the change in the entry {${key}} is: `, value);
+                    }
 
-
+                    
                     break;
                 default:
                     console.log("socket'smessage not recognized.");
@@ -179,13 +183,14 @@ export class Connector {
             let current = currentVnode.children[0].children.find(c => c.text == character);
             let next =  currentVnode.children[0].children.find(c => c.properties.id == `${position.x}-${position.y}`);
             
+            if(current == next) continue
             console.log("the child that suffers the change: ", current);
+             console.log("the next childl: ", next);
           
 
             changes[`${position.x}-${position.y}`] = {"text": player.character, "property": {class: "player"}};
             changes[current.properties.id] = {"text": "0", "property": {class: "path"}};
-            console.log("the changes: ", changes);
-            
+            return changes;
         }
     }
 
